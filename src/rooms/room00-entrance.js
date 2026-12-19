@@ -30,7 +30,7 @@ function openCurator(scene, api) {
   if (!st || st.dead || settling(scene, api)) return;
   if (st.mode !== 'title' && st.mode !== 'play') return;
   st.pendingClick = false;
-  api.openText("Curator's Note", api.content.meta.curatorNote || '');
+  api.openScrollText("Curator's Note", api.content.meta.curatorNote || '');
 }
 
 export default {
