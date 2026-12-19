@@ -39,8 +39,8 @@ export default {
     { type: 'sign', x: 29, y: 16, signId: 'games-o5' },
     // The Commons.
     { type: 'sign', x: 18, y: 16, id: 'commons-rule-sign', signId: 'games-commons-rule' },
-    { type: 'button', x: 21, y: 16, target: 'commons-rule', mode: 'toggle' },
-    { type: 'door', x: 27, y: 16, id: 'commons-door', startsOpen: false },
+    { type: 'button', x: 21, y: 16, target: 'commons-rule', mode: 'toggle', color: 'green' },
+    { type: 'door', x: 27, y: 16, id: 'commons-door', startsOpen: false, color: 'green' },
     // Decoration.
     { type: 'prop', x: 0, y: 16, draw: 'plant' },
     { type: 'prop', x: 11, y: 16, draw: 'bench' },
