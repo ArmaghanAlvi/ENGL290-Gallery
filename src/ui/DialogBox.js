@@ -18,15 +18,18 @@ const BOX = { x: 30, w: WIDTH - 60, h: 232, pad: 20 };
 const BODY_STYLE = { fontSize: '25px', lineSpacing: 4, color: COLORS.text };
 // Tried in order for `fit: true` until the text fits on one page.
 const FIT_STEPS = [
-  [232, 25], [290, 25], [350, 25], [410, 25], [470, 25],
-  [500, 24], [500, 23], [500, 22], [500, 21], [500, 20], [500, 19], [500, 18], [500, 17], [500, 16],
+  [232, 25], [270, 25], [310, 25], [350, 25], [390, 25], [430, 25], [470, 25], [508, 25],
+  [508, 24], [508, 23], [508, 22], [508, 21], [508, 20], [508, 19], [508, 18], [508, 17], [508, 16],
 ];
 
 export class DialogBox extends TextPanel {
   constructor(scene, opts) {
     super(scene, opts);
     const bodyWidth = BOX.w - BOX.pad * 2;
-    const bottomReserve = 30;
+    // Room under the text for the page count / hint row, and more when there are choices,
+    // so a full page never crowds the buttons.
+    const hasChoices = !!(opts.choices && opts.choices.length);
+    const bottomReserve = opts.fit ? (hasChoices ? 62 : 44) : 30;
     const titleH = opts.title ? 26 : 0;
     let boxH = BOX.h;
     let bodyStyle = BODY_STYLE;

@@ -117,9 +117,8 @@ export default {
     { type: 'button', x: 8, y: 10, target: 'closet-door', mode: 'toggle' },
     { type: 'link', x: 3, y: 10, url: 'https://the-forgotten-island-remade.netlify.app/', label: 'Play it' },
 
-    // Level 1: the floor. A belt along the floor runs toward the fan.
+    // Level 1: the floor.
     { type: 'sign', x: 4, y: 16, signId: 'making-r5' },
-    { type: 'conveyor', x: 23, y: 16, w: 6, speed: -1.5 },
 
     // Decoration
     { type: 'prop', x: 1, y: 10, draw: 'box' },

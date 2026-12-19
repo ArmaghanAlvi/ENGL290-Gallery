@@ -54,38 +54,60 @@ export default {
       clock: (def.phase || 0) * (def.period || 5) * 1000,
       running: def.startsOn !== false,
     };
+    // Start exactly on the track.
+    const p0 = position(s, s.clock);
+    body.reset(p0.x + w / 2, p0.y + H / 2);
+
     if (def.id) {
       ctx.api.on(`switch:${def.id}`, (data = {}) => {
         const on = data.on !== false;
         s.running = def.startsOn === false ? on : !on;
       });
     }
+
+    // Drive the platform from the physics steps (fixed 60/s), not from screen frames. On a
+    // 120 Hz screen half the frames have no physics step, and setting velocity per frame
+    // made the platform lurch back and forth.
+    const player = ctx.player;
+    const onStep = (stepSec) => {
+      const stepMs = stepSec * 1000;
+      if (s.running) s.clock += stepMs;
+      const next = position(s, s.clock + (s.running ? stepMs : 0));
+      const vx = (next.x - body.x) / stepSec;
+      const vy = (next.y - body.y) / stepSec;
+      body.setVelocity(vx, vy);
+      // Keep a rider glued on: when the platform is about to move down, the rider moves
+      // down with it instead of dropping off and landing again every step (which looked
+      // like constant little jumps).
+      const pb = player.body;
+      const overX = pb.right > body.x + 1 && pb.left < body.x + w - 1;
+      if (overX && player.gravityDir === 1 && Math.abs(pb.bottom - body.y) <= 3 && pb.velocity.y >= 0 && vy > 0) {
+        pb.velocity.y = Math.max(pb.velocity.y, vy);
+      }
+    };
+    const world = scene.physics.world;
+    world.on('worldstep', onStep);
+    scene.events.once('shutdown', () => world.off('worldstep', onStep));
     return s;
   },
 
-  update(s, scene, ctx, time, delta) {
-    const dt = Math.max(1, delta) / 1000;
-    if (s.running) s.clock += delta;
-    // Position along the track, 0..1, easing and pausing at the ends.
-    const move = Math.max(1, s.period / 2 - s.pause);
-    const half = s.period / 2;
-    const tt = ((s.clock % s.period) + s.period) % s.period;
-    const local = tt % half;
-    const along = Math.min(1, Math.max(0, (local - s.pause / 2) / move));
-    const eased = (1 - Math.cos(Math.PI * along)) / 2;
-    const k = tt < half ? eased : 1 - eased;
-    const nx = s.ax + (s.bx - s.ax) * k;
-    const ny = s.ay + (s.by - s.ay) * k;
-
-    // Steer the body by velocity so collisions stay solid; carry the rider by the same step.
-    const body = s.body;
-    const curX = body.x;
-    const curY = body.y;
-    body.setVelocity((nx - curX) / dt, (ny - curY) / dt);
-    // Arcade Physics carries a rider along with an immovable moving body (friction.x = 1).
-
+  update(s) {
+    const x = s.body.x;
+    const y = s.body.y;
     s.bolts.clear();
     s.bolts.fillStyle(HEX.cream, 0.9);
-    s.bolts.fillCircle(curX + 6, curY + 6, 1.8).fillCircle(curX + s.w - 6, curY + 6, 1.8);
+    s.bolts.fillCircle(x + 6, y + 6, 1.8).fillCircle(x + s.w - 6, y + 6, 1.8);
   },
 };
+
+// Top-left of the platform (px) at a given clock (ms): eases and pauses at each end.
+function position(s, clock) {
+  const half = s.period / 2;
+  const move = Math.max(1, half - s.pause);
+  const tt = ((clock % s.period) + s.period) % s.period;
+  const local = tt % half;
+  const along = Math.min(1, Math.max(0, (local - s.pause / 2) / move));
+  const eased = (1 - Math.cos(Math.PI * along)) / 2;
+  const k = tt < half ? eased : 1 - eased;
+  return { x: s.ax + (s.bx - s.ax) * k, y: s.ay + (s.by - s.ay) * k };
+}

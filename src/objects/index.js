@@ -21,11 +21,12 @@ import flip from './flip.js';
 import mover from './mover.js';
 import block from './block.js';
 import pickup from './pickup.js';
-import conveyor from './conveyor.js';
+import crumble from './crumble.js';
+import portal from './portal.js';
 
 export const OBJECT_TYPES = {
   sign, exhibit, prop, bounce, fan, ice, button, door, key, lock, link,
-  flip, mover, block, pickup, conveyor,
+  flip, mover, block, pickup, crumble, portal,
 };
 
 export default OBJECT_TYPES;
