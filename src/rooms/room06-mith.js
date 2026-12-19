@@ -1,8 +1,10 @@
-// Room 6: MITH (Maryland Institute for Technology in the Humanities) (T8).
-// Theme: maintenance. A floppy disk key waits on an easy upper-left ledge. The
-// lock is an old computer on a desk; using the floppy on it emits
-// `switch:mith-computer`, which boots the screen (glow) and swaps the computer's
-// sign from `mith-computer-off` to `mith-computer-on`. R2, R11, R12 are on the floor.
+// Room 6: MITH (Maryland Institute for Technology in the Humanities).
+// Theme: maintenance. The lift to the top shelf is broken: three gears are scattered
+// around the room (top of the archive pyramid, beside the exhibit, the right shelves).
+// Bring them all back and the lift starts running. Ride it up for the floppy disk, then
+// carry it down to the old computer on the desk; using the floppy on it emits
+// `switch:mith-computer`, which boots the screen (glow) and swaps the computer's sign
+// from `mith-computer-off` to `mith-computer-on`.
 import { HEX } from '../theme.js';
 
 // Kept at module level so the computer stays on if the player leaves and comes back.
@@ -39,42 +41,49 @@ function drawComputer(g, on) {
 export default {
   id: 'mith',
   tiles: [
-    '................................',
-    '................................',
-    '................................',
-    '................................',
-    '................................',
-    '................................',
-    '................................',
-    '................................',
-    '......===.......................',
-    '......===................-----..',
-    '......===.......................',
-    '....=======.....................',
-    '....=======..........---........',
-    '....=======.....................',
-    '..===========...................',
-    '..===========..======...........',
-    '..===========..======...........',
-    '################################',
+    '................................', // 0
+    '................................', // 1
+    '................................', // 2
+    '........................========', // 3
+    '................................', // 4
+    '................................', // 5
+    '................................', // 6
+    '................................', // 7
+    '......===.......................', // 8
+    '......===.................-----.', // 9
+    '......===.......................', // 10
+    '....=======.....................', // 11
+    '....=======.............---.....', // 12
+    '....=======.....................', // 13
+    '..===========...................', // 14
+    '..===========..======...........', // 15
+    '..===========..======...........', // 16
+    '################################', // 17
   ],
   objects: [
-    // Left: a pyramid of archive boxes, climbable from both sides. The floppy waits on top.
-    { type: 'key', x: 7, y: 6, id: 'floppy', look: 'floppy' },
+    // Left: a pyramid of archive boxes, climbable from both sides. A gear waits on top.
+    { type: 'pickup', x: 7, y: 6, group: 'mith-gears', look: 'gear' },
     { type: 'sign', x: 6, y: 7, signId: 'mith-o2' },
-    // Required quotes on easy ground.
+    { type: 'sign', x: 4, y: 10, signId: 'mith-r11' },
+    // Required quote on the floor by the door.
     { type: 'sign', x: 0, y: 16, signId: 'mith-r2' },
-    { type: 'sign', x: 13, y: 16, signId: 'mith-r11' },
-    // Exhibit on a low dais (2 tiles up).
+    // Exhibit on a low dais (2 tiles up). Another gear floats beside it.
     { type: 'exhibit', x: 15, y: 14, w: 6, signId: 'mith-exhibit', art: 'mith' },
-    { type: 'sign', x: 21, y: 16, signId: 'mith-r12' },
+    { type: 'pickup', x: 13, y: 11, group: 'mith-gears', look: 'gear' },
+    // The broken lift: it only runs once all three gears are back (maintenance!).
+    { type: 'mover', x: 21, y: 15, w: 2, to: { x: 21, y: 3 }, period: 7, pause: 1, id: 'mith-gears', startsOn: false },
+    // Right: shelves up to R12, O3 and the last gear.
+    { type: 'sign', x: 25, y: 11, signId: 'mith-r12' },
+    { type: 'sign', x: 28, y: 8, signId: 'mith-o3' },
+    { type: 'pickup', x: 30, y: 7, group: 'mith-gears', look: 'gear' },
+    // Top shelf (only the lift reaches it): the floppy disk.
+    { type: 'key', x: 28, y: 2, id: 'floppy', look: 'floppy' },
+    { type: 'prop', x: 30, y: 2, draw: 'box' },
     // The old computer: lock on the desk (desk and CRT drawn in onCreate), its note sign beside it.
     { type: 'lock', x: 24, y: 16, keyId: 'floppy', target: 'mith-computer', id: 'mith-lock' },
     { type: 'sign', x: 27, y: 16, signId: 'mith-computer-off', id: 'mith-computer-sign' },
     { type: 'prop', x: 29, y: 16, draw: 'plant' },
-    // Upper right: the other Optional quote, up two floating shelves.
-    { type: 'prop', x: 22, y: 11, draw: 'notebook' },
-    { type: 'sign', x: 27, y: 8, signId: 'mith-o3' },
+    { type: 'prop', x: 13, y: 16, draw: 'lamp' },
   ],
   spawn: { fromLeft: { x: 1, y: 16 }, fromRight: { x: 30, y: 16 } },
 

@@ -9,7 +9,7 @@ Copied from the ticket plan's shared spec. Every ticket follows this.
 3. Don't add npm dependencies. T0 adds everything needed. If you truly need one, say so in the PR instead.
 4. Never put portfolio text in code. All words the player reads come from `public/content/gallery.yaml`, except tiny UI labels (like "Enter/Space").
 5. Open the PR with a short summary, how to test it (which room to jump to with the debug keys), and screenshots if you can.
-6. Keep it playful, not hard: no deaths, no timers, every exhibit and every Required (R) quote sign reachable with plain jumps.
+6. Keep it playful, not hard: no deaths, no timers. Rooms should feel active (use the top half, give the player things to do on the way to the signs). Some spots can take a few tries, but nothing should need more than 2-3 attempts.
 
 ### Stack
 - Phaser 3 (latest 3.x, pinned exact version), Arcade Physics, Vite, plain JavaScript ES modules, `js-yaml` for the content file.
@@ -158,10 +158,20 @@ These are additions and details beyond the spec above. They are part of the froz
 - For mechanics: `restoreDoubleJump()` (bounce pads), `setOnIce()` (call each frame the player stands on ice), `externalForceY` (px/s², added once then reset each frame; fans set it negative to push up).
 - The player is locked automatically while a text box or bubble is open (`player.modalLock`).
 
+### Gravity (`player.gravityDir`)
+- `1` normal, `-1` flipped (falls up, walks on ceilings, figure drawn upside down). `player.setGravityDir(dir)`; `player.feetY` is the y of the surface the feet are on. Teleport/respawn and room changes reset it to normal. Fans and bounce pads only act on normal gravity.
+
+### More object types
+- `flip` gravity orb: `{ type: 'flip', x, y, mode?: 'toggle' | 'up' | 'down' }`.
+- `mover` moving platform: `{ type: 'mover', x, y, w, to: { x, y }, period?, pause?, phase?, oneWay?, id?, startsOn? }` (x, y = top-left tile; carries the rider).
+- `block` switch block: `{ type: 'block', x, y, w, h, id, color?, startsOn?, oneWay? }` (listens for `switch:<id>` like doors).
+- `pickup` collectible: `{ type: 'pickup', x, y, group, look?: 'page' | 'star' | 'gear' | 'spark' }`; collecting the whole group emits `switch:<group>` { on: true }.
+- `conveyor` belt: `{ type: 'conveyor', x, y, w, speed (tiles/s, negative = left), id? }`.
+
 ### Signs and exhibits
 - `sign` objects return a container with `setSignId(id)`, `getSignId()`, `setAlt(bool)`, `isAlt()`. With `setAlt(true)` a note sign shows its `altText`.
 - Signs show a red dot when `required: true`. Quote signs show “ ” on the board.
-- Exhibits mark themselves seen when read to the last page (Esc on the last page also counts).
+- Exhibits mark themselves seen when read to the last page (Esc on the last page also counts). Exhibits page through; quote and note signs always fit on one page (`DialogBox.open(..., { fit: true })` grows the box, then shrinks the font if it must).
 
 ### Text boxes (`src/ui/DialogBox.js`, `src/ui/SpeechBubble.js`)
 - `DialogBox.open(scene, { title, sections, choices })` and `SpeechBubble.open(scene, anchor, { sections, choices, hint })` both return `Promise<{ finished, choice }>`. Only one is open at a time (`scene.modal`).

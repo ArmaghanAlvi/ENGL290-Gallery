@@ -1,7 +1,10 @@
-// Room 2: Twine & Who Gets to Make (T7).
+// Room 2: Twine & Who Gets to Make.
 // The platforms are laid out like a Twine story map: one "start passage" splits
 // into a left and a right branch, and both rejoin at the exhibit on top.
-// All branch platforms are one-way, so you can jump up through them.
+// The top passage isn't written yet: it shows as a dashed outline until you collect
+// the three loose pages (one at the end of each branch, one above the start). Then it
+// turns solid and you can reach the exhibit. A moving "link" shuttles between the two
+// branch ends. Branch platforms are one-way, so you can jump up through them.
 // Arrows between the passages are drawn in onCreate, like Twine's map links.
 import Phaser from 'phaser';
 import { HEX } from '../theme.js';
@@ -26,7 +29,8 @@ const LINKS = [
 
 function buildTiles() {
   const rows = Array.from({ length: 18 }, () => Array(32).fill('.'));
-  for (const [r, a, b] of PASSAGES) for (let c = a; c <= b; c++) rows[r][c] = '-';
+  // END is made of switch blocks (see objects), not tiles.
+  for (const [r, a, b] of PASSAGES) if (r !== END[0]) for (let c = a; c <= b; c++) rows[r][c] = '-';
   rows[17].fill('#');
   return rows.map((r) => r.join(''));
 }
@@ -36,6 +40,13 @@ export default {
   tiles: buildTiles(),
   objects: [
     { type: 'exhibit', x: 13, y: 4, w: 6, signId: 'twine-exhibit', art: 'twine' },
+    // The unwritten END passage: solid once all three pages are collected.
+    { type: 'block', x: END[1], y: END[0], w: END[2] - END[1] + 1, id: 'twine-pages', color: 'blue', startsOn: false, oneWay: true },
+    { type: 'pickup', x: 5, y: 7, group: 'twine-pages', look: 'page' },
+    { type: 'pickup', x: 26, y: 7, group: 'twine-pages', look: 'page' },
+    { type: 'pickup', x: 15, y: 10, group: 'twine-pages', look: 'page' },
+    // A moving link between the two branch ends, under the END passage.
+    { type: 'mover', x: 11, y: 8, w: 3, to: { x: 18, y: 8 }, period: 5.5, pause: 0.6, oneWay: true },
     // Required quote on easy ground.
     { type: 'sign', x: 4, y: 16, signId: 'twine-r6' },
     // One optional quote at the end of each branch.
