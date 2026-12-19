@@ -60,7 +60,7 @@ export default {
   ],
   objects: [
     // Left: a pyramid of archive boxes, climbable from both sides. The floppy waits on top.
-    { type: 'key', x: 7, y: 6, id: 'floppy' },
+    { type: 'key', x: 7, y: 6, id: 'floppy', look: 'floppy' },
     { type: 'sign', x: 6, y: 7, signId: 'mith-o2' },
     // Required quotes on easy ground.
     { type: 'sign', x: 0, y: 16, signId: 'mith-r2' },
@@ -69,7 +69,7 @@ export default {
     { type: 'exhibit', x: 15, y: 14, w: 6, signId: 'mith-exhibit', art: 'mith' },
     { type: 'sign', x: 21, y: 16, signId: 'mith-r12' },
     // The old computer: lock on the desk (desk and CRT drawn in onCreate), its note sign beside it.
-    { type: 'lock', x: 24, y: 16, keyId: 'floppy', target: 'mith-computer', draw: 'computer' },
+    { type: 'lock', x: 24, y: 16, keyId: 'floppy', target: 'mith-computer', id: 'mith-lock' },
     { type: 'sign', x: 27, y: 16, signId: 'mith-computer-off', id: 'mith-computer-sign' },
     { type: 'prop', x: 29, y: 16, draw: 'plant' },
     // Upper right: the other Optional quote, up two floating shelves.
@@ -87,6 +87,11 @@ export default {
       labels.fillStyle(labelColors[i % labelColors.length], 0.85).fillRect(c * 30 + 8, r * 30 + 10, 22, 9);
       labels.lineStyle(1, HEX.cream, 0.9).strokeRect(c * 30 + 8, r * 30 + 10, 22, 9);
     });
+
+    // The computer itself is the lock: hide the padlock drawing, keep its interaction
+    // (prompt, "Need a key", using the floppy) on the computer's tile.
+    const lock = api.getObject('mith-lock');
+    if (lock && lock.setVisible) lock.setVisible(false);
 
     const desk = scene.add.graphics({ x: DESK_X, y: FLOOR_Y }).setDepth(70);
     drawDesk(desk);
