@@ -1,0 +1,175 @@
+# SAMPLE CONTENT (T0). Used only when public/content/gallery.yaml is missing.
+# The real text lives in gallery.yaml (written by T1). Same schema.
+meta:
+  title: "ENGL290 Gallery"
+  welcome: |
+    [Sample] Welcome to the gallery! Walk past either edge of the screen to move to the next room. This sample text is long enough to need a second page in the speech bubble, so you can test paging there too.
+  exitPrompt: "Are you sure? We have only seen {seen}/{total} total exhibits!"
+  exitThanks: "Thanks for visiting!"
+  curatorNote: |
+    [Sample curator's note.]
+rooms:
+  - id: entrance
+    number: 0
+    title: "Entrance"
+    signs: []
+  - id: games
+    number: 1
+    title: "Games & Play"
+    exhibit:
+      id: games-exhibit
+      artTitle: "[Sample] Games & Play art"
+      mainPoints: "Sample main points for this exhibit. One or two short sentences."
+      text: |
+        [Sample] This is the exhibit text for Games & Play. Read it to the last page to count it as seen.
+
+        A second short paragraph so the exhibit has a paragraph break.
+    signs:
+      - id: games-sample
+        kind: quote
+        quoteId: SAMPLE
+        required: true
+        text: >-
+          This is a long sample sign used to test pagination. This is a long sample sign used to test pagination. This is a long sample sign used to test pagination.  A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text. A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text.
+        citation: "Sample Author, \"Sample Source,\" Sample Press, 2025, p. 1"
+        url: "https://example.com/"
+        connection: "[Sample] One or two sentences connecting the quote to this room."
+  - id: twine
+    number: 2
+    title: "Twine & Who Gets to Make"
+    exhibit:
+      id: twine-exhibit
+      artTitle: "[Sample] Twine & Who Gets to Make art"
+      mainPoints: "Sample main points for this exhibit. One or two short sentences."
+      text: |
+        [Sample] This is the exhibit text for Twine & Who Gets to Make. Read it to the last page to count it as seen.
+
+        A second short paragraph so the exhibit has a paragraph break.
+    signs:
+      - id: twine-sample
+        kind: note
+        text: |
+          This is a long sample sign used to test pagination. This is a long sample sign used to test pagination. This is a long sample sign used to test pagination. 
+
+          A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text. A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text.
+        altText: "[Sample] Alternate text for toggle tests."
+  - id: ai
+    number: 3
+    title: "AI & Responsibility"
+    exhibit:
+      id: ai-exhibit
+      artTitle: "[Sample] AI & Responsibility art"
+      mainPoints: "Sample main points for this exhibit. One or two short sentences."
+      text: |
+        [Sample] This is the exhibit text for AI & Responsibility. Read it to the last page to count it as seen.
+
+        A second short paragraph so the exhibit has a paragraph break.
+    signs:
+      - id: ai-sample
+        kind: quote
+        quoteId: SAMPLE
+        required: true
+        text: >-
+          This is a long sample sign used to test pagination. This is a long sample sign used to test pagination. This is a long sample sign used to test pagination.  A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text. A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text.
+        citation: "Sample Author, \"Sample Source,\" Sample Press, 2025, p. 1"
+        url: "https://example.com/"
+        connection: "[Sample] One or two sentences connecting the quote to this room."
+  - id: marathon
+    number: 4
+    title: "Critical Making Marathon"
+    exhibit:
+      id: marathon-exhibit
+      artTitle: "[Sample] Critical Making Marathon art"
+      mainPoints: "Sample main points for this exhibit. One or two short sentences."
+      text: |
+        [Sample] This is the exhibit text for Critical Making Marathon. Read it to the last page to count it as seen.
+
+        A second short paragraph so the exhibit has a paragraph break.
+    signs:
+      - id: marathon-sample
+        kind: note
+        text: |
+          This is a long sample sign used to test pagination. This is a long sample sign used to test pagination. This is a long sample sign used to test pagination. 
+
+          A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text. A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text.
+        altText: "[Sample] Alternate text for toggle tests."
+  - id: classmates
+    number: 5
+    title: "Classmates' Projects"
+    exhibit:
+      id: classmates-exhibit
+      artTitle: "[Sample] Classmates' Projects art"
+      mainPoints: "Sample main points for this exhibit. One or two short sentences."
+      text: |
+        [Sample] This is the exhibit text for Classmates' Projects. Read it to the last page to count it as seen.
+
+        A second short paragraph so the exhibit has a paragraph break.
+    signs:
+      - id: classmates-sample
+        kind: quote
+        quoteId: SAMPLE
+        required: true
+        text: >-
+          This is a long sample sign used to test pagination. This is a long sample sign used to test pagination. This is a long sample sign used to test pagination.  A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text. A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text.
+        citation: "Sample Author, \"Sample Source,\" Sample Press, 2025, p. 1"
+        url: "https://example.com/"
+        connection: "[Sample] One or two sentences connecting the quote to this room."
+  - id: mith
+    number: 6
+    title: "MITH"
+    exhibit:
+      id: mith-exhibit
+      artTitle: "[Sample] MITH art"
+      mainPoints: "Sample main points for this exhibit. One or two short sentences."
+      text: |
+        [Sample] This is the exhibit text for MITH. Read it to the last page to count it as seen.
+
+        A second short paragraph so the exhibit has a paragraph break.
+    signs:
+      - id: mith-sample
+        kind: note
+        text: |
+          This is a long sample sign used to test pagination. This is a long sample sign used to test pagination. This is a long sample sign used to test pagination. 
+
+          A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text. A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text.
+        altText: "[Sample] Alternate text for toggle tests."
+  - id: responses
+    number: 7
+    title: "Reading Responses"
+    exhibit:
+      id: responses-exhibit
+      artTitle: "[Sample] Reading Responses art"
+      mainPoints: "Sample main points for this exhibit. One or two short sentences."
+      text: |
+        [Sample] This is the exhibit text for Reading Responses. Read it to the last page to count it as seen.
+
+        A second short paragraph so the exhibit has a paragraph break.
+    signs:
+      - id: responses-sample
+        kind: quote
+        quoteId: SAMPLE
+        required: true
+        text: >-
+          This is a long sample sign used to test pagination. This is a long sample sign used to test pagination. This is a long sample sign used to test pagination.  A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text. A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text.
+        citation: "Sample Author, \"Sample Source,\" Sample Press, 2025, p. 1"
+        url: "https://example.com/"
+        connection: "[Sample] One or two sentences connecting the quote to this room."
+  - id: making
+    number: 8
+    title: "Writing & Making"
+    exhibit:
+      id: making-exhibit
+      artTitle: "[Sample] Writing & Making art"
+      mainPoints: "Sample main points for this exhibit. One or two short sentences."
+      text: |
+        [Sample] This is the exhibit text for Writing & Making. Read it to the last page to count it as seen.
+
+        A second short paragraph so the exhibit has a paragraph break.
+    signs:
+      - id: making-sample
+        kind: note
+        text: |
+          This is a long sample sign used to test pagination. This is a long sample sign used to test pagination. This is a long sample sign used to test pagination. 
+
+          A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text. A second paragraph follows the blank line so you can check that paragraph breaks survive paging. It keeps going for a while so that it needs more than one page in the dialog box, which is the whole point of this sample text.
+        altText: "[Sample] Alternate text for toggle tests."
