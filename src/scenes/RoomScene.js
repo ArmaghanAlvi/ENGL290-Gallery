@@ -28,6 +28,8 @@ export class RoomScene extends Phaser.Scene {
     this.room = ROOMS[this.roomIndex];
     this.transitioning = false;
     this.modal = null;
+    // The scene instance is reused between rooms, so clear room-specific flags.
+    this.edgesDisabled = false;
   }
 
   create() {
@@ -201,7 +203,8 @@ export class RoomScene extends Phaser.Scene {
       const choices = sign.url
         ? [{ label: 'Open source', value: 'open' }, { label: 'Close', value: 'close' }]
         : undefined;
-      res = await DialogBox.open(this, { title: 'Quote', sections, choices });
+      // "Close" is preselected so paging through with Enter doesn't open a new tab by accident.
+      res = await DialogBox.open(this, { title: 'Quote', sections, choices, defaultChoice: choices ? 1 : 0 });
       if (res.choice === 'open') window.open(sign.url, '_blank', 'noopener');
     } else {
       const text = opts.alt && sign.altText ? sign.altText : sign.text;

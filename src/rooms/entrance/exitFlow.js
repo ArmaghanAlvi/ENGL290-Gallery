@@ -20,6 +20,7 @@ export async function tryExit(scene, api, st) {
     const text = fill(meta.exitPrompt, { seen: progress.seen, total: progress.total });
     const res = await api.say(text, {
       choices: [{ label: 'Leave', value: 'leave' }, { label: 'Stay', value: 'stay' }],
+      defaultChoice: 1, // "Stay" is preselected, so a stray Enter doesn't end the visit.
     });
     if (st.dead) return;
     if (res.choice !== 'leave') {
