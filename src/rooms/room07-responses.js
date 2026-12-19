@@ -1,9 +1,10 @@
 // Room 7: Reading Responses. Mechanic: ice.
-// An icy floor runs through the middle of the room. Three response "notebooks" sit
-// beside the quote sign for each response: R7 (Twine) on the left, R1 (code) on the
-// right, and the optional O1 (procedural rhetoric) up on a small icy ledge.
-// The exhibit hangs on a platform in the middle, reached with two easy steps from
-// either side.
+// An icy floor runs through the middle of the room, and most ledges are icy too: you
+// keep sliding after you let go, and a jump off ice carries the slide. Three response
+// "notebooks" sit beside the quote sign for each response: R7 (Twine) on the floor at
+// the left, R1 (code) on the icy ledge at the right, and the optional O1 (procedural
+// rhetoric) on the high icy ledge at the top left. The exhibit hangs on an icy platform
+// near the top; two shuttles carry you up toward it from the icy ledges on each side.
 import Phaser from 'phaser';
 import { HEX } from '../theme.js';
 
@@ -89,48 +90,50 @@ export default {
     '................................', // 0
     '................................', // 1
     '................................', // 2
-    '................................', // 3
-    '................................', // 4
+    '#...............................', // 3
+    '~~~~~~..........................', // 4
     '................................', // 5
-    '................................', // 6
-    '#...............................', // 7  little stopper so you don't slide off the ledge
-    '~~~~~~~.........................', // 8  icy ledge (O1)
+    '...........=~~~~~~~~=...........', // 6
+    '................................', // 7
+    '................................', // 8
     '................................', // 9
-    '................................', // 10
-    '....-----...========....-----...', // 11 steps + exhibit platform
+    '..............................#.', // 10
+    '..~~~~....................~~~~..', // 11
     '................................', // 12
     '................................', // 13
-    '.......----..........----.......', // 14 first steps
+    '......~~~..............~~~......', // 14
     '................................', // 15
     '................................', // 16
-    '#########~~~~~~~~~~~~~~#########', // 17 ice through the middle
+    '#########~~~~~~~~~~~~~~#########', // 17
   ],
   objects: [
-    // Exhibit on the middle platform.
-    { type: 'exhibit', x: 13, y: 10, w: 6, signId: 'responses-exhibit', art: 'responses' },
+    // Exhibit on the icy platform near the top (wooden ends so you can stop).
+    { type: 'exhibit', x: 13, y: 5, w: 6, signId: 'responses-exhibit', art: 'responses' },
+    // Two shuttles ferry you from the icy ledges up toward the exhibit.
+    { type: 'mover', x: 6, y: 8, w: 2, to: { x: 9, y: 8 }, period: 4.5, pause: 0.6 },
+    { type: 'mover', x: 24, y: 8, w: 2, to: { x: 21, y: 8 }, period: 4.5, pause: 0.6, phase: 0.5 },
 
     // Response 1: Twine (R7), on the ground at the left.
     { type: 'sign', x: 3, y: 16, signId: 'responses-r7' },
-    // Response 2: code (R1), on the ground at the right.
-    { type: 'sign', x: 27, y: 16, signId: 'responses-r1' },
-    // Response 3: procedural rhetoric (O1, optional), on the icy ledge.
-    { type: 'sign', x: 1, y: 7, signId: 'responses-o1' },
+    // Response 2: code (R1), on the icy ledge at the right (a post stops you sliding off).
+    { type: 'sign', x: 28, y: 10, signId: 'responses-r1' },
+    // Response 3: procedural rhetoric (O1, optional), on the high icy ledge at the top left.
+    { type: 'sign', x: 1, y: 3, signId: 'responses-o1' },
 
     // Decoration
     { type: 'prop', x: 0, y: 16, draw: 'plant' },
     { type: 'prop', x: 31, y: 16, draw: 'plant' },
     { type: 'prop', x: 29, y: 16, draw: 'lamp' },
-    { type: 'prop', x: 25, y: 10, draw: 'bench' },
-    { type: 'prop', x: 27, y: 10, draw: 'box' },
-    { type: 'prop', x: 5, y: 10, draw: 'lamp' },
-    { type: 'prop', x: 12, y: 10, draw: 'plant' },
+    { type: 'prop', x: 2, y: 10, draw: 'lamp' },
+    { type: 'prop', x: 11, y: 5, draw: 'plant' },
+    { type: 'prop', x: 20, y: 5, draw: 'plant' },
   ],
   spawn: { fromLeft: { x: 1, y: 16 }, fromRight: { x: 30, y: 16 } },
 
   onCreate(scene) {
     drawBackdrop(scene);
     openNotebook(scene, 5, 16, twineDoodle);
-    openNotebook(scene, 25, 16, codeDoodle);
-    openNotebook(scene, 3, 7, loopDoodle);
+    openNotebook(scene, 27, 10, codeDoodle);
+    openNotebook(scene, 3, 3, loopDoodle);
   },
 };

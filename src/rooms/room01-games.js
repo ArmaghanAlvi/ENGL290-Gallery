@@ -1,9 +1,10 @@
-// Room 1: Games & Play (T7).
-// A tiny "Commons" on the right: the floor button flips the rule sign between
-// "sabotage allowed" (text) and "hurting others costs you" (altText). The
-// cooperative rule opens the door to a little alcove with O5 inside.
-// O7 ("unnecessary obstacles") sits on the alcove's roof, which you climb for fun.
-// Exhibit: three easy steps up to the platform in the middle.
+// Room 1: Games & Play.
+// "Changing one rule changes the game": the Commons button on the floor flips the rule
+// sign between "sabotage allowed" (text) and "hurting others costs you" (altText). The
+// rule also rebuilds the room: red blocks are solid under the sabotage rule, green
+// blocks under the cooperative rule. The exhibit (top middle) is only reachable up the
+// green stairs, O6 (top left) only up the red ones. The cooperative rule also opens the
+// alcove door (O5 inside). A lift runs from the exhibit platform to the alcove roof (O7).
 import { HEX } from '../theme.js';
 
 export default {
@@ -14,29 +15,37 @@ export default {
     '................................', // 2
     '................................', // 3
     '................................', // 4
-    '................................', // 5
+    '................========........', // 5
     '................................', // 6
     '................................', // 7
-    '...............========.........', // 8  exhibit platform
+    '................................', // 8
     '................................', // 9
     '................................', // 10
-    '...........===..................', // 11 step 2
+    '.=====..........................', // 11
     '................................', // 12
-    '...........................#####', // 13 alcove roof (O7 on top)
-    '.......===.....................#', // 14 step 1
-    '........................==.....#', // 15 crate step up to the roof
+    '...........................#####', // 13
+    '......===......................#', // 14
+    '........................==.....#', // 15
     '...............................#', // 16
     '################################', // 17
   ],
   objects: [
-    { type: 'exhibit', x: 16, y: 7, w: 6, signId: 'games-exhibit', art: 'games' },
-    // Required quotes on easy ground.
+    { type: 'exhibit', x: 17, y: 4, w: 6, signId: 'games-exhibit', art: 'games' },
+    // R3 greets you on the floor; R4 waits on the left ledge.
     { type: 'sign', x: 3, y: 16, signId: 'games-r3' },
-    { type: 'sign', x: 5, y: 16, signId: 'games-r4' },
-    // Optional quotes in playful spots.
-    { type: 'sign', x: 12, y: 10, signId: 'games-o6' },
+    { type: 'sign', x: 2, y: 10, signId: 'games-r4' },
+    // The rule blocks. Red = "sabotage allowed" (solid at the start), green = the
+    // cooperative rule (solid once the Commons button flips the rule).
+    { type: 'block', x: 6, y: 8, w: 2, id: 'commons-rule', color: 'red' },
+    { type: 'block', x: 2, y: 5, w: 3, id: 'commons-rule', color: 'red' },
+    { type: 'block', x: 8, y: 9, w: 3, id: 'commons-rule', color: 'green', startsOn: false },
+    { type: 'block', x: 12, y: 7, w: 3, id: 'commons-rule', color: 'green', startsOn: false },
+    // Optional quotes: O6 on top of the red stairs, O7 on the alcove roof, O5 inside.
+    { type: 'sign', x: 3, y: 4, signId: 'games-o6' },
     { type: 'sign', x: 29, y: 12, signId: 'games-o7' },
     { type: 'sign', x: 29, y: 16, signId: 'games-o5' },
+    // A lift from the exhibit platform down to the alcove roof.
+    { type: 'mover', x: 24, y: 6, w: 3, to: { x: 24, y: 12 }, period: 5, pause: 0.8 },
     // The Commons.
     { type: 'sign', x: 18, y: 16, id: 'commons-rule-sign', signId: 'games-commons-rule' },
     { type: 'button', x: 21, y: 16, target: 'commons-rule', mode: 'toggle', color: 'green' },
@@ -47,7 +56,7 @@ export default {
     { type: 'prop', x: 14, y: 16, draw: 'lamp' },
     { type: 'prop', x: 30, y: 16, draw: 'plant' },
     { type: 'prop', x: 8, y: 13, draw: 'box' },
-    { type: 'prop', x: 22, y: 7, draw: 'plant' },
+    { type: 'prop', x: 16, y: 4, draw: 'plant' },
   ],
   spawn: { fromLeft: { x: 1, y: 16 }, fromRight: { x: 30, y: 12 } },
 

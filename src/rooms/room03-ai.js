@@ -1,9 +1,10 @@
-// Room 3: AI & Responsibility (T7).
-// A "magic" fan lifts you up to the exhibit. Peek behind the curtain at its base
-// and you'll find who is actually keeping it running (a little hand-cranking
-// worker, drawn in onCreate), next to R9 on human labor behind AI.
-// The fan is the fun route; a short staircase on the left also reaches the
-// exhibit with plain jumps, so the room never depends on the fan.
+// Room 3: AI & Responsibility.
+// A "magic" fan lifts you to the right platform. Peek behind the curtain at its base
+// and you'll find who is actually keeping it running (a little hand-cranking worker,
+// drawn in onCreate), next to R9 on human labor behind AI.
+// The exhibit is up on the left, past a long ceiling: touch the purple gravity orb above
+// the right platform to fall up, walk the ceiling left, and touch the orb at its far end
+// to drop onto the exhibit platform. Every orb toggles, so the way back works the same.
 import { HEX } from '../theme.js';
 
 const SERVER_LIGHTS = [0x6fd08c, 0x6fb7e0, 0xe0c46f];
@@ -11,40 +12,48 @@ const SERVER_LIGHTS = [0x6fd08c, 0x6fb7e0, 0xe0c46f];
 export default {
   id: 'ai',
   tiles: [
-    '................................', // 0
+    '........####################....', // 0
     '................................', // 1
     '................................', // 2
     '................................', // 3
     '................................', // 4
     '................................', // 5
-    '................................', // 6
+    '.=========......................', // 6
     '................................', // 7
-    '..................==========....', // 8  exhibit platform (fan rises at cols 28-29)
+    '...................=========....', // 8
     '................................', // 9
     '................................', // 10
-    '..............---...............', // 11 stair 2 (one-way)
+    '................................', // 11
     '................................', // 12
     '................................', // 13
-    '..........===...................', // 14 stair 1
+    '................................', // 14
     '................................', // 15
     '................................', // 16
     '################################', // 17
   ],
   objects: [
-    { type: 'exhibit', x: 19, y: 7, w: 6, signId: 'ai-exhibit', art: 'ai' },
-    // The fan: gust from the floor to just above the exhibit platform.
+    // The exhibit sits up on the left, behind a long ceiling: ride the fan, flip gravity,
+    // walk the ceiling, flip back down onto the exhibit platform.
+    { type: 'exhibit', x: 2, y: 5, w: 6, signId: 'ai-exhibit', art: 'ai' },
+    // The fan: gust from the floor to just above the right platform.
     { type: 'fan', x: 28, y: 16, w: 2, height: 11 },
+    // Gravity orbs (each one toggles): one above the right platform, two on the ceiling.
+    { type: 'flip', x: 21, y: 4 },
+    { type: 'flip', x: 23, y: 1 },
+    { type: 'flip', x: 9, y: 1 },
+    // A data stream (conveyor) on the right platform carries you toward the orb.
+    { type: 'conveyor', x: 22, y: 7, w: 5, speed: -1.5 },
     // Required quote on the floor right beside the fan and its hidden worker.
     { type: 'sign', x: 25, y: 16, signId: 'ai-r9' },
-    // Optional quote at the far end of the exhibit platform (fan landing spot).
-    { type: 'sign', x: 26, y: 7, signId: 'ai-o10' },
+    // Optional quote at the far end of the right platform (fan landing spot).
+    { type: 'sign', x: 27, y: 7, signId: 'ai-o10' },
     // Decoration.
     { type: 'prop', x: 0, y: 16, draw: 'plant' },
     { type: 'prop', x: 4, y: 16, draw: 'terminal' },
     { type: 'prop', x: 6, y: 16, draw: 'terminal' },
-    { type: 'prop', x: 11, y: 13, draw: 'lamp' },
     { type: 'prop', x: 15, y: 16, draw: 'bench' },
     { type: 'prop', x: 30, y: 16, draw: 'box' },
+    { type: 'prop', x: 9, y: 5, draw: 'lamp' },
   ],
   spawn: { fromLeft: { x: 1, y: 16 }, fromRight: { x: 31, y: 16 } },
 

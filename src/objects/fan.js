@@ -6,9 +6,10 @@
 //
 // The base sits on the floor of row y + 1. It is not solid: walking into the fan
 // (or falling into the column) catches the player. Inside the gust column the player is pushed up, rises to the top of the gust
-// and hovers there (no shooting past). While rising, the gust holds the player inside the
-// column (so walking straight through still lifts you); at the top, walk or jump sideways
-// to leave it. Holding Down (S / Arrow Down) lets go of the gust at any height.
+// and hovers there (no shooting past). With no left/right input the gust drifts the player
+// to the column's center, so standing in it always lifts you; holding left or right steers
+// out of the column at any height (jumping out works too). Holding Down (S / Arrow Down) lets
+// go of the gust at any height.
 // `height` is measured in tiles from the floor the fan stands on.
 // The double jump is restored while in the gust, so the player can hop off the top.
 import { HEX } from '../theme.js';
@@ -25,7 +26,9 @@ const GAIN = 9; // how fast velocity is steered toward the desired one
 const MAX_STEER = 2600; // px/s^2
 const HOLD_PULL = 6; // vx per px of distance from the column center while rising
 const HOLD_MAX = 120; // max sideways speed while held in the column
-const FREE_ZONE = 20; // within this many px of the gust top the player is free to move sideways
+const FREE_ZONE = 20;
+const CATCH_MS = 280;
+const JUMP_FREE_MS = 320; // after a jump in the gust, it lets go this long // after entering, the gust holds you this long even while steering // within this many px of the gust top the player is free to move sideways
 
 export default {
   type: 'fan',
@@ -70,15 +73,25 @@ export default {
     // Gust reaches a little above the top so hovering is stable. The target is
     // 6 px above the top line so the feet settle level with it (one-frame force lag).
     const inY = player.bottom <= s.gustBottom + 2 && player.bottom >= s.topY - 24;
-    if (!inX || !inY) return;
-    if (player.input.isDown('down')) return; // let go of the gust
+    if (!inX || !inY) { s.inside = false; return; }
+    if (!s.inside) { s.inside = true; s.enteredAt = time; }
+    if (player.input.isDown('down') || player.gravityDir !== 1) return; // let go of the gust
+    // A jump inside the gust (the double jump is restored here) gets a moment free of it,
+    // so you can hop up from the top of the gust.
+    if (body.velocity.y < -RISE_SPEED - 20) s.freeUntil = time + JUMP_FREE_MS;
+    if (time < (s.freeUntil || 0)) return;
 
     // Rising: keep the player in the column, drifting toward its center, so a player
     // who walks straight through is still carried up. Near the top they move freely.
+    const steering = player.input.isDown('left') || player.input.isDown('right');
     if (player.bottom > s.topY + FREE_ZONE && !player.frozen && !player.modalLock) {
-      const cx = (s.left + s.right) / 2;
-      const vx = Math.max(-HOLD_MAX, Math.min(HOLD_MAX, (cx - player.x) * HOLD_PULL));
-      body.setVelocityX(vx);
+      // Only pull toward the center when the player isn't steering, so they can leave mid-gust.
+      // (A short grab right after entering, so walking into the fan still lifts you.)
+      if (!steering || time - s.enteredAt < CATCH_MS) {
+        const cx = (s.left + s.right) / 2;
+        const vx = Math.max(-HOLD_MAX, Math.min(HOLD_MAX, (cx - player.x) * HOLD_PULL));
+        body.setVelocityX(vx);
+      }
       // Start rising at once instead of easing off the floor.
       if (body.velocity.y > -RISE_SPEED * 0.6) body.setVelocityY(Math.min(body.velocity.y, -RISE_SPEED * 0.6));
     }

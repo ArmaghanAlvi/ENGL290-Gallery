@@ -1,5 +1,4 @@
-// Object type -> module registry. FROZEN after T0: add new types only in a
-// ticket that owns this file. Each module: { type, create(scene, def, ctx), update?(obj, scene, ctx, time, delta) }
+// Object type -> module registry. Each module: { type, create(scene, def, ctx), update?(obj, scene, ctx, time, delta) }
 //
 // ctx = {
 //   tile, toPx(x, y) -> {x, y} pixel bottom-left of tile cell (x, y),
@@ -18,9 +17,15 @@ import door from './door.js';
 import key from './key.js';
 import lock from './lock.js';
 import link from './link.js';
+import flip from './flip.js';
+import mover from './mover.js';
+import block from './block.js';
+import pickup from './pickup.js';
+import conveyor from './conveyor.js';
 
 export const OBJECT_TYPES = {
   sign, exhibit, prop, bounce, fan, ice, button, door, key, lock, link,
+  flip, mover, block, pickup, conveyor,
 };
 
 export default OBJECT_TYPES;

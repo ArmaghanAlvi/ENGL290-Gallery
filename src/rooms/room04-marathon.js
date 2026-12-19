@@ -1,8 +1,10 @@
-// Room 4: Critical Making Marathon (T8).
-// Theme: bounce pads. One-way shelves climb up in easy 3-tile steps, so every
-// exhibit and Required sign is reachable with plain jumps; the bounce pads are a
-// playful shortcut. Next to the exhibit, a small Earth cycles through the three
-// projected futures (names come from the `marathon-earth` note in gallery.yaml).
+// Room 4: Critical Making Marathon.
+// Theme: bounce pads and laps. One-way shelves climb up in 3-tile steps to the exhibit
+// shelf; the bounce pads are the quick way up. A pad on the tall pillar launches you to
+// the baton shelf, and a shuttle runs across the top left. Three stars ("laps") are spread
+// over the top half; collecting all three opens the gold gate to O4 at the top right.
+// Next to the exhibit, a small Earth cycles through the three projected futures (names
+// come from the `marathon-earth` note in gallery.yaml).
 import Phaser from 'phaser';
 import { HEX, COLORS, makeText } from '../theme.js';
 
@@ -33,24 +35,24 @@ function drawEarth(g, r, scheme, highlighted) {
 export default {
   id: 'marathon',
   tiles: [
-    '................................',
-    '................................',
-    '................................',
-    '................................',
-    '................................',
-    '............................----',
-    '................................',
-    '................................',
-    '........................---.....',
-    '................................',
-    '................................',
-    '..........==----------..........',
-    '..........==....................',
-    '..........==....................',
-    '......==..==...........---......',
-    '......==..==....................',
-    '......==..==....................',
-    '################################',
+    '................................', // 0
+    '................................', // 1
+    '................................', // 2
+    '................................', // 3
+    '................................', // 4
+    '..............------........====', // 5
+    '................................', // 6
+    '................................', // 7
+    '........................---.....', // 8
+    '................................', // 9
+    '................................', // 10
+    '..........==----------..........', // 11
+    '..........==....................', // 12
+    '..........==....................', // 13
+    '......==..==...........---......', // 14
+    '......==..==....................', // 15
+    '......==..==....................', // 16
+    '################################', // 17
   ],
   objects: [
     // Ground floor: the Required quote on easy ground, then two pillars to hop.
@@ -64,13 +66,22 @@ export default {
     { type: 'bounce', x: 19, y: 16, power: 6 },
     // Right side: a bounce pad up to the floating ledges, or climb the steps.
     { type: 'bounce', x: 25, y: 16, power: 9 },
+    // A pad on top of the tall pillar launches you to the baton shelf (row 5).
+    { type: 'bounce', x: 10, y: 10, power: 6 },
+    // A shuttle across the top left.
+    { type: 'mover', x: 4, y: 4, w: 3, to: { x: 9, y: 4 }, period: 5, pause: 0.7, oneWay: true },
+    // Three laps (stars). Collect them all to open the gate to O4.
+    { type: 'pickup', x: 16, y: 3, group: 'marathon-laps', look: 'star' },
+    { type: 'pickup', x: 4, y: 2, group: 'marathon-laps', look: 'star' },
+    { type: 'pickup', x: 25, y: 7, group: 'marathon-laps', look: 'star' },
+    { type: 'block', x: 27, y: 1, w: 1, h: 4, id: 'marathon-laps', color: 'gold' },
     { type: 'prop', x: 29, y: 16, draw: 'lamp' },
 
     // Exhibit shelf (row 11): note sign, exhibit, Earth (drawn in onCreate).
     { type: 'sign', x: 12, y: 10, signId: 'marathon-earth' },
     { type: 'exhibit', x: 13, y: 10, w: 6, signId: 'marathon-exhibit', art: 'marathon' },
 
-    // Top right: the Optional quote as a reward for climbing (or bouncing).
+    // Top right: the Optional quote, behind the gold gate until all three laps are done.
     { type: 'sign', x: 30, y: 4, signId: 'marathon-o4' },
   ],
   spawn: { fromLeft: { x: 1, y: 16 }, fromRight: { x: 30, y: 16 } },

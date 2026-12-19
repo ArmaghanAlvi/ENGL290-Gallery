@@ -17,8 +17,11 @@ export const PHYS = {
   groundDecel: 3600,
   airAccel: 2000,
   airDecel: 1100,
-  iceAccel: 700,
-  iceDecel: 220,
+  // Ice: slow to get going, slow to stop, slower still to turn around.
+  iceSpeed: 270,
+  iceAccel: 420,
+  iceTurnAccel: 380,
+  iceDecel: 150,
   jumpVelocity: 560, // about 3.5 tiles high
   doubleJumpFactor: 0.707, // half the height of the first jump
   maxFall: 650,

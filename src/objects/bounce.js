@@ -57,7 +57,7 @@ export default {
       s.boosted = false;
     }
 
-    if (player.frozen || time - s.lastAt < COOLDOWN_MS) return;
+    if (player.frozen || player.gravityDir !== 1 || time - s.lastAt < COOLDOWN_MS) return;
     const overlapX = body.right > s.left + 3 && body.left < s.right - 3;
     const feetOnPad = player.bottom >= s.floorY - PAD_H - 2 && player.bottom <= s.floorY + 2;
     if (!overlapX || !feetOnPad || body.velocity.y < 0) return;

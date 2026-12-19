@@ -199,16 +199,18 @@ export class RoomScene extends Phaser.Scene {
     } else if (sign.kind === 'quote') {
       const q = String(sign.text || '').trim();
       const quoted = /^["“]/.test(q) ? q : `“${q}”`;
-      const sections = [quoted, `— ${sign.citation || ''}`, sign.connection];
+      // Signs fit on one page (the box grows to fit); exhibits page through.
+      const body = [quoted, `— ${sign.citation || ''}`].join('\n');
+      const sections = [[body, sign.connection].filter((p) => p && String(p).trim()).join('\n\n')];
       const choices = sign.url
         ? [{ label: 'Open source', value: 'open' }, { label: 'Close', value: 'close' }]
         : undefined;
       // "Close" is preselected so paging through with Enter doesn't open a new tab by accident.
-      res = await DialogBox.open(this, { title: 'Quote', sections, choices, defaultChoice: choices ? 1 : 0 });
+      res = await DialogBox.open(this, { title: 'Quote', sections, choices, defaultChoice: choices ? 1 : 0, fit: true });
       if (res.choice === 'open') window.open(sign.url, '_blank', 'noopener');
     } else {
       const text = opts.alt && sign.altText ? sign.altText : sign.text;
-      res = await DialogBox.open(this, { sections: [text] });
+      res = await DialogBox.open(this, { sections: [text], fit: true });
     }
     this.emitter.emit('sign:closed', { signId, finished: res.finished });
     return res;
@@ -251,7 +253,7 @@ export class RoomScene extends Phaser.Scene {
       // Keep the player on screen.
       if (player.x > WIDTH - 8 || player.x < 8) player.teleport(Phaser.Math.Clamp(player.x, 8, WIDTH - 8), player.bottom);
     }
-    if (player.y > HEIGHT + 80) player.teleport(this.spawnPoint.x, this.spawnPoint.y);
+    if (player.y > HEIGHT + 80 || player.y < -80) player.teleport(this.spawnPoint.x, this.spawnPoint.y);
 
     if (DEV) this.updateDebug();
   }
