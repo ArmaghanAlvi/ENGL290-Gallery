@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ENGL290 Gallery</title>
+    <style>
+      @font-face {
+        font-family: 'Patrick Hand';
+        src: url('fonts/PatrickHand.woff2') format('woff2');
+        font-display: swap;
+      }
+      html, body { margin: 0; height: 100%; background: #2B1B0E; color: #F3E9D2; font-family: 'Patrick Hand', system-ui, sans-serif; }
+      #game { width: 100vw; height: calc(100vh - 32px); }
+      #game canvas { display: block; }
+      footer { height: 32px; display: flex; align-items: center; justify-content: center; gap: 1.5rem; font-size: 18px; }
+      footer a { color: #F3E9D2; }
+      footer a:focus-visible { outline: 2px solid #E07B2A; outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 style="position:absolute;left:-9999px">ENGL290 Gallery (game)</h1>
+      <div id="game" aria-label="ENGL290 Gallery platformer game. A text-only version is linked below."></div>
+    </main>
+    <footer>
+      <a href="reader.html">Read all text (accessible version)</a>
+      <span>Move: A/D or Arrows · Jump: W or Up · Interact: Enter or Space · Close: Esc</span>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
