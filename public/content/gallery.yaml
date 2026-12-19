@@ -1,0 +1,366 @@
+# ENGL290 Gallery content. Every word the player reads comes from this file.
+# Edit text here; the game (index.html) and the read-all-text page (reader.html) both load it.
+# Exhibit text is copied from portfolio-text.md. Lines marked "DRAFT – Armaghan to review" are drafts.
+meta:
+  title: "ENGL290 Gallery"
+  welcome: "Welcome to my ENGL290 Gallery! Every screen is a room from my semester: something we played, made, read, argued about, or visited. Walk past either edge of the screen to move to the next room. Read the signs, poke at things, and climb to each room's exhibit for the main idea of that room."
+  exitPrompt: "Are you sure? We have only seen {seen}/{total} total exhibits!"
+  exitThanks: "Thanks for visiting!"
+  curatorNote: |
+    [Curator's note coming soon.]
+rooms:
+  - id: entrance
+    number: 0
+    title: "Entrance"
+    signs: []
+  - id: games
+    number: 1
+    title: "Games & Play"
+    exhibit:
+      id: games-exhibit
+      artTitle: "Rules Make Arguments"  # DRAFT – Armaghan to review
+      mainPoints: "Rules make arguments. Changing one rule changes what a game is about. What you like in a game says something about what you value."
+      text: |
+        Some of the most memorable weeks were the games and play analysis weeks.
+
+        One of the activities we did was to play a simple game called "The Commons," and examine how different rules could be made to favor different values. For example, adding a way to sabotage others might increase competitiveness. Meanwhile, adding a penalty for hurting others could put an emphasis on working together. What stuck with me was that nobody had to announce what the game was saying. The rules made the argument on their own, and changing a single rule changed what the whole game was "about."
+
+        Examining games like "We Become What We Behold" and "The Republia Times" (the games my group was assigned) was also very interesting. I was actually already familiar with the former, but thinking about it in the context of critical making gave me a good perspective on what critical making was. Seeing a point being made through an interactive game was very interesting.
+
+        As a side note, I wasn't even aware of it at the time, but looking back at the other groups' games, I realized A Dark Room was one of them. It was and still is one of my favorite web games of all time, and it inspired parts of my Critical Making project, "The Forgotten Island Remade," when I made the Human Directed version. Actually, I'm pretty sure it inspired parts of my original 2022 version as well, since I was in 9th grade then and had played A Dark Room a lot in middle school.
+
+        Seeing it in this new light of game analysis was surprising, especially compared against Cookie Clicker, which was a much more popular game when I was in middle school that I never played because I thought it was boring. A Dark Room was a much calmer, minimalistic, text- and story-based grinding game, while Cookie Clicker was a vibrant, high-stimulation, maximum-leveling grinding game. And yet I revered A Dark Room and looked at Cookie Clicker as a sort of mind-numbing, pointless slop that was fine for others to enjoy but that I wouldn't partake in because, as I said, it felt pointless. It makes sense, since I value story in games a lot. Looking back, my reaction says as much about my values as about the games. Both are built on the same basic loop of waiting and collecting, but their rules embody completely different ideas of what a player's time and attention are worth. One rewards patience with story, and the other rewards clicking with bigger numbers. I value story, so I valued the game whose rules valued it too.
+    signs:
+      - id: games-r3
+        kind: quote
+        quoteId: R3
+        required: true
+        text: "The rules do not merely create the experience of play—they also construct the meaning of the game."
+        citation: "Ian Bogost, \"The Rhetoric of Video Games,\" in The Ecology of Games, ed. Katie Salen (MIT Press, 2008), p. 121"
+        url: "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/7898/7898.pdf?dl=1"
+        # DRAFT – Armaghan to review
+        connection: "This is exactly what happened with The Commons. Nobody announced what the game was about; changing one rule, like allowing sabotage, changed the whole meaning on its own."
+      - id: games-r4
+        kind: quote
+        quoteId: R4
+        required: true
+        text: "All games express and embody human values."
+        citation: "Mary Flanagan & Helen Nissenbaum, Values at Play in Digital Games (MIT Press, 2014), p. 3"
+        url: "https://mitpressbookstore.mit.edu/book/9780262529976"
+        # DRAFT – Armaghan to review
+        connection: "A Dark Room and Cookie Clicker share the same waiting-and-collecting loop, but their rules value a player's time differently. Which one I loved says a lot about what I value: story."
+      - id: games-o5
+        kind: quote
+        quoteId: O5
+        required: false
+        text: "Because conscientious designers have the opportunity to integrate values into their everyday practice, they can have a hand in determining which values are expressed."
+        citation: "Flanagan & Nissenbaum, p. 9"
+        url: "https://mitpressbookstore.mit.edu/book/9780262529976"
+        # DRAFT – Armaghan to review
+        connection: "Redesigning The Commons made us the designers, so we got to pick which values the rules would reward, like competition or working together."
+      - id: games-o6
+        kind: quote
+        quoteId: O6
+        required: false
+        text: "To play a game deeply is to think more and more like a game designer – to tinker, retro-engineer, and modify a game in order to find new ways to play."
+        citation: "Eric Zimmerman, \"Manifesto for a Ludic Century\" (2013)"
+        url: "https://kotaku.com/manifesto-the-21st-century-will-be-defined-by-games-1275355204"
+        # DRAFT – Armaghan to review
+        connection: "Playing A Dark Room over and over in middle school is part of what made me want to make my own game, The Forgotten Island."
+      - id: games-o7
+        kind: quote
+        quoteId: O7
+        required: false
+        text: "Playing a game is the voluntary attempt to overcome unnecessary obstacles."
+        citation: "Bernard Suits, quoted in Jane McGonigal, Reality Is Broken (Penguin, 2011), p. 22"
+        url: "https://www.penguinrandomhouse.com/books/305501/reality-is-broken-by-jane-mcgonigal/9780143120612/"
+        # DRAFT – Armaghan to review
+        connection: "This whole gallery is full of unnecessary obstacles: platforms, fans, and locked doors between you and the text. You chose to climb them anyway, and there's no way to lose."
+      # The room's button flips this sign: text = competitive rule, altText = cooperative rule (opens the door).
+      - id: games-commons-rule
+        kind: note
+        text: "Rule: sabotage allowed."
+        altText: "Rule: hurting others costs you."
+  - id: twine
+    number: 2
+    title: "Twine & Who Gets to Make"
+    exhibit:
+      id: twine-exhibit
+      artTitle: "Who Gets to Make"  # DRAFT – Armaghan to review
+      mainPoints: "Lowering the barrier to making changes who gets to tell stories. Twine sent me back to my own first game."
+      text: |
+        To build on that, the Twine days were pretty interesting to me too. I'd never heard of Twine, but the concept of story games built in an accessible workspace was interesting to me. What struck me most was who it let in. You don't need to know how to program to make something in Twine, so people who never would have made a game got to make one, and the stories that came out of it were smaller, stranger, and more personal than what mainstream games usually tell.
+
+        Playing through some of the games like "You Are Jeff Bezos" and "Burnt Matches" is what actually sent me back in my memory to my first ever large-scale coding project, "The Forgotten Island," which was, coincidentally, a choice-based, text-based adventure game. This is what eventually sent me down the path to my Critical Making project.
+    signs:
+      - id: twine-r6
+        kind: quote
+        quoteId: R6
+        required: true
+        text: "Twine's financial and technical accessibility are major reasons for its broad adoption, especially among economically marginalized, nontraditional game designers—i.e., people who are not white men with college-level programming training."
+        citation: "merritt kopas, ed., Videogames for Humans (Instar Books, 2015), Introduction, p. 10"
+        url: "https://instarbooks.itch.io/videogames-for-humans"
+        # DRAFT – Armaghan to review
+        connection: "This is what struck me about Twine: you don't need to know how to program, so people who would never have made a game get to make one and tell their own, more personal stories."
+      - id: twine-o8
+        kind: quote
+        quoteId: O8
+        required: false
+        text: "People who might never otherwise make a videogame make them with Twine."
+        citation: "kopas, Videogames for Humans, p. 10"
+        url: "https://instarbooks.itch.io/videogames-for-humans"
+        # DRAFT – Armaghan to review
+        connection: "My own first big project, The Forgotten Island, was a choice-based text adventure too. Tools like Twine make that kind of first game possible for a lot more people."
+      - id: twine-o9
+        kind: quote
+        quoteId: O9
+        required: false
+        text: "Twine is rightly celebrated as an accessible and empowering tool for creators. It requires almost no understanding of code, it allows you to plot out stories visually, and a culture has been built around the platform that celebrates small works from marginalized creators. But I don't see the Twine world as being entirely accessible for players."
+        citation: "Avery McDaldno, in kopas, Videogames for Humans, p. 177"
+        url: "https://instarbooks.itch.io/videogames-for-humans"
+        # DRAFT – Armaghan to review
+        connection: "Accessible for creators doesn't automatically mean accessible for players. That's part of why this gallery also has a page where you can read all the text without any platforming."
+  - id: ai
+    number: 3
+    title: "AI & Responsibility"
+    exhibit:
+      id: ai-exhibit
+      artTitle: "The Service Never Ends"  # DRAFT – Armaghan to review
+      mainPoints: "AI isn't a product you buy once. It's a service that companies keep running, so responsibility doesn't stop at the user."
+      text: |
+        I remember a particular AI discussion we had where we just discussed it in general. I remember how we mostly agreed that it should be developed, but regulated, and that without guardrails, it could eventually become dangerous. I remember a particular part of the conversation where we talked about where the responsibility lies when someone uses AI. On one hand, it lies with the human, since AI is only as good or bad as the person using it. However, although that was part of the argument, I also argued that it lies with the AI companies. Someone asked something like, "If someone uses a Windows computer to hack something, is Microsoft responsible?" To which I replied something like: "There is a difference with these AI companies. Obviously, if someone buys a firearm and does harm, it's the person's fault, not the manufacturer's. However, the difference is, AI is not a disconnected 'bought' product. It's more of a service. It is run and hosted on servers, and controlled and constantly updated by the companies that run the models. Therefore, as people who are constantly involved with its use and maintenance, the companies hold a level of responsibility for what the AI can be used for as well."
+
+        I'd push that argument further now. AI can feel like it works by itself, like magic, but it's kept running by people. Engineers keep updating the models, and data workers label and clean the data the models learn from. Most of that work is invisible to the person typing a prompt. If the product is never "finished" and is always being maintained by someone, then responsibility is never fully handed off to the user either.
+    signs:
+      - id: ai-r9
+        kind: quote
+        quoteId: R9
+        required: true
+        text: "Exposing the human labor behind AI threatens to destroy and demystify the magic of essays that seem to write themselves, pictures that seem to draw themselves, and expert systems that seem to know what you want before you want it."
+        citation: "Lisa Nakamura, The Inattention Economy: How Women of Color Built the Internet (U of Minnesota Press, 2026), Introduction, p. 1"
+        url: "https://muse.jhu.edu/book/139163"
+        # DRAFT – Armaghan to review
+        connection: "AI can feel like it works by itself, like magic, but engineers and data workers keep it running. That hidden, ongoing labor is why I think responsibility doesn't stop at the user."
+      - id: ai-o10
+        kind: quote
+        quoteId: O10
+        required: false
+        text: "Technoableism is the use of technologies to reassert those biases, often under the guise of empowerment."
+        citation: "Shew, Against Technoableism, Ch. 1"
+        url: "https://wwnorton.co.uk/books/9781324036661-against-technoableism"
+        # DRAFT – Armaghan to review
+        connection: "Tools that promise to empower people can still carry their makers' biases. Since companies keep running and updating these models, they share responsibility for what those biases do."
+  - id: marathon
+    number: 4
+    title: "Critical Making Marathon"
+    exhibit:
+      id: marathon-exhibit
+      artTitle: "Earth's Projected Futures"  # DRAFT – Armaghan to review
+      mainPoints: "Earth's Projected Futures: the future is literally in human hands. Making something is how I finally understood critical making."
+      text: |
+        Another memorable experience was the Critical Making Marathon. This is what really helped me understand critical making. The goal was to plan out an idea that would be able to make a point, and it took real thinking to understand how to do that. I learned new things, like using TouchDesigner for the first time. My partner Xael suggested using TouchDesigner and projection mapping, which gave me the idea of projecting the Earth onto a ball that a human would hold, showing that the Earth's projected futures are in the hands of humans. Coming up with that helped me better understand critical making.
+
+        The project was also a small argument about progress. We always hear that technology is "advancing," but our globe cycled between possible futures (a dried-up Earth, a post-nuclear one, a green and lush one), and none of them was guaranteed. "Advancing" doesn't mean much until someone decides what it's advancing toward, and in our project, that someone was literally holding the planet. Learning TouchDesigner as a complete beginner was its own lesson too: making something yourself, badly at first, is the fastest way to understand how it actually works.
+    signs:
+      - id: marathon-r10
+        kind: quote
+        quoteId: R10
+        required: true
+        text: "Technology is advancing. But what is it advancing towards?"
+        citation: "Mimi Ọnụọha & Mother Cyborg (Diana Nucera), Towards a Future of Tech (A People's Guide to Tech, 2023), p. 22"
+        url: "https://store.alliedmedia.org/collections/a-peoples-guide-to-tech/products/towards-a-future-of-tech"
+        # DRAFT – Armaghan to review
+        connection: "Our globe cycled between a dried-up, a post-nuclear, and a green Earth, and none of them was guaranteed. \"Advancing\" only means something once someone decides where it's going, and in our project, a person was literally holding the planet."
+      - id: marathon-o4
+        kind: quote
+        quoteId: O4
+        required: false
+        text: "Procedural rhetoric is a general name for the practice of authoring arguments through processes."
+        citation: "Bogost, p. 125"
+        url: "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/7898/7898.pdf?dl=1"
+        # DRAFT – Armaghan to review
+        connection: "Earth's Projected Futures made its argument through what happened, not through words: the futures changed in someone's hands. That's how I finally understood that a made thing can argue."
+      # The Earth prop cycles through `futures` in order (dried-up, post-nuclear, green).
+      - id: marathon-earth
+        kind: note
+        text: "Earth's projected futures: a dried-up Earth, a post-nuclear Earth, a green and lush Earth."
+        futures:
+          - "A dried-up Earth"
+          - "A post-nuclear Earth"
+          - "A green and lush Earth"
+  - id: classmates
+    number: 5
+    title: "Classmates' Critical Making Projects"
+    exhibit:
+      id: classmates-exhibit
+      artTitle: "Two Big Reveals"  # DRAFT – Armaghan to review
+      mainPoints: "Two games, two big reveals. Illusion of choice, and becoming the content."
+      text: |
+        Day 1: I really liked the Twine game about the future. The author made a game with different future paths to pursue, like happiness, career, stability, etc. You could go down different paths, but they would all end up leading back to the present. The point was that people chase the future and forget to live in the present, and that what you might be looking for could be with you right now. The part that stood out to me was the illusion of choice, and using the game to lead the player through a process of realization. The rules quietly took choice away from the player, and that loss was the message. It might be cool to explore this sort of control over the player's actions in my own work later on.
+
+        Day 2: My favorite was definitely the Unity game about doom-scrolling. It was a 3D game where you start in first person as a person in their bedroom, with a phone. You can scroll social media, and as you do, the world around you slowly fills up with the stuff from the screen (comments, things from the videos, etc.). Then videos of yourself in your room start appearing on the phone, and the maker of the game described it as "you eventually become the content." Eventually the walls of the bedroom fall away and you're left in a digital world, with a big eye watching you. I think the part that stood out was how it had no words, and just used the action of scrolling and the world around you to demonstrate its point visually. I also really love media that is "meta" and breaks the fourth wall. It made me think about how, while we are consuming content, the companies' target is actually us: to watch and observe us, and curate what we see to keep us around longer. I really like using games to demonstrate things, and this meta-ness would be a cool thing to adopt.
+
+        Both of these are games, although vastly different ones, that tell stories and have a big reveal at the end. I really like games that have a sort of "aha!" moment and an impactful reveal. I sort of had that in my own Forgotten Island game as well.
+    signs:
+      - id: classmates-loop
+        kind: note
+        text: "You went right... and ended up where you started. That's the illusion of choice from the Day 1 game."
+  - id: mith
+    number: 6
+    title: "MITH"
+    exhibit:
+      id: mith-exhibit
+      artTitle: "Someone Keeps It Running"  # DRAFT – Armaghan to review
+      mainPoints: "Old machines still run because someone maintains them. Maintenance, not invention, decides what survives."
+      text: |
+        The Maryland Institute for Technology and the Humanities was an interesting place to visit. We got to examine antique hardware like the IBM MT/ST, early personal computers like the Osborne, slightly later ones like the Apple II and the early Macintosh, early game consoles like the NES and Sega Genesis, etc.
+
+        Some of the most memorable parts were seeing how much the early PC designs differed, being able to see how early computers booted and ran with floppy disks, and playing Swashbuckler on the Apple II.
+
+        We also talked about how PC culture developed as companies tried to figure out how to market expensive technology to the average person. For example, there was an old box we saw that showed a duality, with one half showing the kids and family playing games, and the other half showing the father using it for work.
+
+        It was also interesting to see how vastly different the various early computer models were, with some only using a terminal with a tiny screen, some focusing on adding color and sound, etc.
+
+        Another interesting thing was seeing how people used to have to load the systems and programs onto the PC using floppy disks, since the computers had little to no long-term storage. We've come so far in a few decades since then.
+
+        There was a lot of talk about repair, since that is one of the things MITH focuses on: repairing and preserving old technology to study tech culture. Seeing all of this made me think about my own work. An Apple II from decades ago still boots because people at MITH keep it running. Meanwhile, the original version of my 2022 text adventure, only four years old, is now stuck behind Replit's paywall. New technology gets all the attention, but maintenance is what decides what survives. Digital things don't last on their own. Someone has to take responsibility for keeping them alive.
+    signs:
+      - id: mith-r2
+        kind: quote
+        quoteId: R2
+        required: true
+        text: "None of this stuff is going to last, so why bother? Feeding the forensic imagination is necessary for encouraging people to take responsibility for the digital objects they will create and encounter."
+        citation: "Matthew G. Kirschenbaum, Mechanisms: New Media and the Forensic Imagination (MIT Press, 2008), Introduction"
+        url: "https://www.penguinrandomhouse.com/books/655410/mechanisms-by-matthew-g-kirschenbaum/"
+        # DRAFT – Armaghan to review
+        connection: "Seeing an Apple II from decades ago still boot at MITH answered \"why bother\" for me: because people take responsibility for keeping it alive. My own 2022 game, only four years old, is already stuck behind a paywall."
+      - id: mith-r11
+        kind: quote
+        quoteId: R11
+        required: true
+        text: "The sourball of every revolution: after the revolution, who's going to pick up the garbage on Monday morning?"
+        citation: "Mierle Laderman Ukeles, \"Manifesto for Maintenance Art 1969!,\" p. 1"
+        url: "https://feldmangallery.com/exhibition/manifesto-for-maintenance-art-1969"
+        # DRAFT – Armaghan to review
+        connection: "MITH is the Monday-morning crew for old technology. New machines get all the attention, but someone has to keep repairing and preserving them afterward."
+      - id: mith-r12
+        kind: quote
+        quoteId: R12
+        required: true
+        # 🌐 verify wording: this quote was copied from a web page; check exact wording against the source.
+        text: "For all the talk about innovation and disruption in the tech industry, most coders are actually busy fixing stuff."
+        citation: "Shannon Mattern, \"Maintenance and Care,\" Places Journal, November 2018"
+        url: "https://placesjournal.org/article/maintenance-and-care/"
+        # DRAFT – Armaghan to review
+        connection: "Repair is one of the things MITH focuses on, and it's the less glamorous side of tech. Maintenance, not invention, decides what survives."
+      - id: mith-o2
+        kind: quote
+        quoteId: O2
+        required: false
+        text: "…effective preservation must rest in large measure on the cultivation of new social practices to attend our new media. These practices start with the habits of the individual end user, who can herself take active steps to document and protect their own content."
+        citation: "Kirschenbaum, Mechanisms, Introduction"
+        url: "https://www.penguinrandomhouse.com/books/655410/mechanisms-by-matthew-g-kirschenbaum/"
+        # DRAFT – Armaghan to review
+        connection: "Loading programs from floppy disks reminded me that keeping your work used to be every user's job. Now that my own work depends on platforms I don't control, it's on me to keep copies."
+      - id: mith-o3
+        kind: quote
+        quoteId: O3
+        required: false
+        text: "…the graphical user interface is often uncritically accepted as the ground zero of the user's experience."
+        citation: "Kirschenbaum, Mechanisms, Ch. 1 \"Every Contact Leaves a Trace\""
+        url: "https://www.penguinrandomhouse.com/books/655410/mechanisms-by-matthew-g-kirschenbaum/"
+        # DRAFT – Armaghan to review
+        connection: "Watching early computers boot from floppy disks, before there was any interface to click, showed me how much the screens we use today hide from us."
+      - id: mith-computer-off
+        kind: note
+        text: "The old computer is dark. It won't boot without its floppy disk."
+      - id: mith-computer-on
+        kind: note
+        text: "The floppy disk clicks in, and the old computer boots. It still runs because someone kept it running."
+  - id: responses
+    number: 7
+    title: "Reading Responses"
+    exhibit:
+      id: responses-exhibit
+      artTitle: "Three Responses, Revisited"  # DRAFT – Armaghan to review
+      mainPoints: "Three responses, revisited. What I thought in the moment, and what I think now."
+      text: |
+        I think three reading responses tie well into my general focus:
+
+        The Twine response. I talked about how Twine made game-making accessible to the everyday person. While we've had indie games for a while, and they explore things that mainstream games might overlook, there was still only a certain demographic of people capable of producing them. Twine changed that somewhat by making a simple way to make games. I also connected it to my critical essay, about a similar parallel in how AI agents have made code, software development, and programming a lot more accessible to more people. It's actually quite similar to Twine with games:
+        - Twine: isn't necessarily easy, and is limited in capability, but it creates an avenue for game-making for those who aren't well versed in it.
+        - AI: isn't necessarily easy, and is limited by your own knowledge, but it creates easier paths of development that more people can access than before.
+
+        Looking back now: I still agree with myself about access, but I think the parallel breaks on ownership. Twine is free and saves your work on your own computer. AI coding tools are subscriptions that run on a company's servers. The same tools that open up making to more people also make those people dependent on a few companies, and I felt that firsthand when the original version of my own game ended up behind a paywall.
+
+        The labor and AI response. In this one, I talked about how AI might affect jobs, and the sentiment that "AI won't necessarily take your job, but a person who knows how to use it might." I also talked about an angle I hadn't considered much before: how increased AI use could reduce employees' independence and increase surveillance from employers.
+
+        Looking back now: I'd add that the labor question isn't only about whose jobs disappear. It's also about whose work stays hidden. A lot of AI only looks automatic because the human work behind it is out of sight.
+
+        The code and programming response. I talked about the author's points on coding and programming cultures, and how programming languages have different conventions, discussions, inside jokes, etc. that create a culture around them. In my pre-AI coding days, I sort of experienced this, like my exasperation with Java semicolons, my disdain for HTML's tediousness, or my love for Python's simplicity. Now I wonder how these human and community sides of coding and programming will change with AI taking center stage in the programming world.
+
+        Looking back now: After the Critical Making project, I think part of the answer is that AI adds another layer between the programmer and the code. Each new layer of abstraction has hidden more of the machine from the person using it, and this one can even hide the code from the person who "wrote" it.
+    signs:
+      - id: responses-r7
+        kind: quote
+        quoteId: R7
+        required: true
+        text: "In the context of this period in which tool creators such as Adobe and Google are shifting to subscription-based models with the purpose of getting users invested in their 'ecosystems' and thus fostering dependent relations between tool users and developers, Klimas and Arnott's commitment to user control is more important than ever."
+        citation: "kopas, Videogames for Humans, p. 10"
+        url: "https://instarbooks.itch.io/videogames-for-humans"
+        # DRAFT – Armaghan to review
+        connection: "In my Twine response, I compared Twine to AI coding tools. Looking back, this is where that parallel breaks: Twine keeps your work on your own computer, while AI tools are subscriptions that make people dependent on a few companies."
+      - id: responses-r1
+        kind: quote
+        quoteId: R1
+        required: true
+        text: "Code always has some layers that remain invisible and inaccessible to most users. From this we arrive at an obvious but nevertheless central maxim: print is flat, code is deep."
+        citation: "N. Katherine Hayles, \"Print Is Flat, Code Is Deep: The Importance of Media-Specific Analysis,\" Poetics Today 25.1 (2004), p. 75"
+        url: "https://muse.jhu.edu/article/54949"
+        # DRAFT – Armaghan to review
+        connection: "This is what I was getting at in my code response. Each new layer of abstraction hides more of the machine, and with AI, the code can even be hidden from the person who \"wrote\" it."
+      - id: responses-o1
+        kind: quote
+        quoteId: O1
+        required: false
+        text: "To write procedurally, one authors code that enforces rules to generate some kind of representation, rather than authoring the representation itself."
+        citation: "Bogost, \"The Rhetoric of Video Games,\" p. 122"
+        url: "https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/7898/7898.pdf?dl=1"
+        # DRAFT – Armaghan to review
+        connection: "This is what coding has always meant to me: writing the rules, not the result. I wonder what happens to programming culture when AI writes the rules for us."
+  - id: making
+    number: 8
+    title: "Writing & Making"
+    exhibit:
+      id: making-exhibit
+      artTitle: "The Essay and the Experiment"  # DRAFT – Armaghan to review
+      mainPoints: "The essay made an argument. The project tested it, confirmed part of it, and complicated the rest. Includes a link to The Forgotten Island, Remade."
+      text: |
+        The two were heavily related. My coding background, interest in AI, and love for stories and games shaped the way I experienced this course. My Critical Essay focused on how LLM tools affect and shape software and programming, and how they have transformed the way people interact with code. Meanwhile, my project focused on critically examining what happens when human coding and AI coding clash and/or work together.
+
+        The project was an experiment on the essay's claim. My essay argued that LLM tools make complex systems easier to interpret, modify, and maintain. The project tested that on my own code. The repaired version confirmed it. Claude and I found and fixed 15 bugs, which was a lot easier with AI than it would have been by hand. In the essay, I could only cite other people's evidence. Making let me produce my own.
+
+        Making complicated the essay's argument about legibility. The essay says LLMs make code more legible, easier to read and understand. But my human-directed version grew from about 1,800 lines of code in the original to about 9,000 lines of game code, plus about 8,400 lines of tests. The game became more legible and enjoyable for players, but arguably less legible to me, its author, at least in the sense that I no longer wrote every line myself. Everything a player sees on the surface sits on top of more layers of code than ever. That's something I only found out by actually making it.
+
+        The essay's ownership argument became personal. One of my essay's main points asks who owns and controls the infrastructure behind LLM tools. While making the project, I ran into two versions of that question. My original 2022 game is now paywalled on Replit, so the first version of my own work is gone unless I pay. And my remake depended entirely on Claude Code, a proprietary tool run by a private company. When I wrote about ownership in the essay, it was abstract. In the project, it was my own work that was locked away.
+
+        Making revealed something the essay couldn't predict: AI has its own values. The essay treats LLMs mostly as tools that lower barriers. The project showed that they also have tendencies. Three independent Claude Code runs, all given the exact same prompt to "improve" the game, ended up with very similar ideas of "better": finished, fully explained, and with less friction. All three also invented a nearly identical fourth ending to answer a line I'd written ("Perhaps you could have regained your memory…") that I meant as a hint toward the escape ending, not an unanswered question. Version C even made the protagonist's gender unspecified, while mine was clearly male. In writing, I could argue that tools carry values. Only by making could I see which values, in my own game.
+    signs:
+      - id: making-r5
+        kind: quote
+        quoteId: R5
+        required: true
+        text: "Designers' intentions matter but are not fully determinative; unintended values may be served in spite of these intentions, and intended values may fall flat."
+        citation: "Flanagan & Nissenbaum, Values at Play, p. 10"
+        url: "https://mitpressbookstore.mit.edu/book/9780262529976"
+        # DRAFT – Armaghan to review
+        connection: "I never intended a fourth ending, but three separate Claude Code runs invented nearly the same one. The tool served its own values, finished and fully explained, in spite of my intentions."
+      - id: making-r8
+        kind: quote
+        quoteId: R8
+        required: true
+        text: "Ableism is more than just bias: it's the entire idea that anything can or should be perfect in this universe of entropy and chaos, applied at the level of human bodies and ways of being."
+        citation: "Ashley Shew, Against Technoableism: Rethinking Who Needs Improvement (Norton, 2023), Ch. 1 \"Disabled Everything\""
+        url: "https://wwnorton.co.uk/books/9781324036661-against-technoableism"
+        # DRAFT – Armaghan to review
+        connection: "When AI was asked to \"improve\" my game, it assumed better meant finished, polished, and without friction. This made me ask who decides what counts as an improvement, and what gets lost when everything is smoothed out."
