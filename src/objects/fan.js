@@ -1,10 +1,106 @@
-// STUB from T0. T4 replaces this with the real 'fan' object.
-// Draws a labeled placeholder so rooms can place it now.
-import { placeholder } from './_placeholder.js';
+// Fan (T4).
+//
+// Room usage:
+//   { type: 'fan', x: 25, y: 16, height: 6 }        // gust 6 tiles tall, base 1 tile wide
+//   { type: 'fan', x: 25, y: 16, height: 8, w: 2 }  // base 2 tiles wide
+//
+// The base sits on the floor of row y + 1. It is not solid: walking into the fan
+// (or falling into the column) catches the player. Inside the gust column the player is pushed up, rises to the top of the gust
+// and hovers there (no shooting past). Walk or jump sideways to leave it.
+// `height` is measured in tiles from the floor the fan stands on.
+// The double jump is restored while in the gust, so the player can hop off the top.
+import { HEX } from '../theme.js';
+import { PHYS } from '../config.js';
+
+const BASE_H = 12;
+// Air gets its own pale sky color (outside the main palette) so the gust reads clearly.
+const WIND = 0xdff3ff;
+const GRILLE = 0x8fc7e0;
+const RISE_SPEED = 240; // max upward speed in the gust, px/s
+const SINK_SPEED = 70; // max downward speed just above the gust top
+const SPRING = 4; // desired vy per px of distance from the gust top
+const GAIN = 9; // how fast velocity is steered toward the desired one
+const MAX_STEER = 2600; // px/s^2
 
 export default {
   type: 'fan',
   create(scene, def, ctx) {
-    return placeholder(scene, def, ctx, { h: 1, label: 'fan' });
+    const { x, y } = ctx.toPx(def.x, def.y);
+    const w = (def.w || 1) * ctx.tile;
+    const height = def.height ?? 6;
+    const topY = y - height * ctx.tile;
+
+    const g = scene.add.graphics().setDepth(90);
+    const lines = [];
+    const n = Math.max(3, Math.round(w / 9));
+    for (let i = 0; i < n * 2; i++) {
+      lines.push({
+        x: x + 6 + ((i % n) + 0.5) * ((w - 12) / n),
+        t: (i / (n * 2)) + Math.random() * 0.1,
+        len: 10 + Math.random() * 8,
+      });
+    }
+
+    const state = {
+      g, left: x, right: x + w, w, floorY: y, topY, gustBottom: y, lines, spin: 0,
+    };
+    const obj = { graphics: g, state, destroy() { g.destroy(); } };
+    draw(state, 0);
+    return obj;
+  },
+
+  update(obj, scene, ctx, time, delta) {
+    const s = obj.state;
+    const dt = delta / 1000;
+    s.spin += dt * 14;
+    for (const l of s.lines) {
+      l.t += dt * 0.9;
+      if (l.t > 1) { l.t -= 1; l.len = 10 + Math.random() * 8; }
+    }
+    draw(s, time);
+
+    const player = ctx.player;
+    const body = player.body;
+    const inX = body.right > s.left + 2 && body.left < s.right - 2;
+    // Gust reaches a little above the top so hovering is stable. The target is
+    // 6 px above the top line so the feet settle level with it (one-frame force lag).
+    const inY = player.bottom <= s.gustBottom + 2 && player.bottom >= s.topY - 24;
+    if (!inX || !inY) return;
+
+    const desired = Math.max(-RISE_SPEED, Math.min(SINK_SPEED, (s.topY - 6 - player.bottom) * SPRING));
+    const steer = Math.max(-MAX_STEER, Math.min(MAX_STEER, (desired - body.velocity.y) * GAIN));
+    // Cancel gravity and steer toward the desired speed (applied by Player next frame).
+    player.externalForceY += -PHYS.gravity + steer;
+    player.restoreDoubleJump();
   },
 };
+
+function draw(s, time) {
+  const g = s.g;
+  g.clear();
+  // Wind lines: rise from the base to the gust top and fade out.
+  const span = s.gustBottom - BASE_H - s.topY;
+  for (const l of s.lines) {
+    const yb = s.gustBottom - BASE_H - l.t * span;
+    const yt = Math.max(s.topY, yb - l.len);
+    const alpha = 0.55 * Math.sin(Math.PI * Math.min(1, l.t));
+    g.lineStyle(2, WIND, alpha).lineBetween(l.x, yb, l.x, yt);
+  }
+  // Faint dashed marker at the gust top.
+  g.lineStyle(1, WIND, 0.45);
+  for (let x = s.left + 2; x < s.right - 2; x += 8) g.lineBetween(x, s.topY, Math.min(x + 4, s.right - 2), s.topY);
+  // Housing
+  const bx = s.left + 2;
+  const bw = s.w - 4;
+  const by = s.floorY - BASE_H;
+  g.fillStyle(HEX.platform, 1).fillRect(bx, by, bw, BASE_H);
+  g.lineStyle(2, HEX.ground, 1).strokeRect(bx, by, bw, BASE_H);
+  // Spinning blades seen from the side: a grille whose bars slide.
+  g.lineStyle(2, GRILLE, 1);
+  const bars = Math.max(2, Math.round(bw / 8));
+  for (let i = 0; i < bars; i++) {
+    const p = ((i + s.spin) % bars) / bars;
+    const bxp = bx + 3 + p * (bw - 6);
+    g.lineBetween(bxp, by + 3, bxp, by + BASE_H - 3);
+  }
+}
