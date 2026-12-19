@@ -1,5 +1,6 @@
 // "Curator's Note" tab in the top-right corner of the entrance (T2).
-// Click it or press C. The text comes from meta.curatorNote in gallery.yaml.
+// Click it or press C. The text comes from meta.curatorNote in gallery.yaml and opens in
+// one scrollable window (ScrollPanel).
 import { WIDTH } from '../../config.js';
 import { HEX, COLORS, makeText } from '../../theme.js';
 import { seeded, sketchRoundedRect } from './sketch.js';

@@ -10,6 +10,7 @@ import { Input } from '../core/input.js';
 import { progress } from '../core/progress.js';
 import { Player } from '../player/Player.js';
 import { DialogBox } from '../ui/DialogBox.js';
+import { ScrollPanel } from '../ui/ScrollPanel.js';
 import { SpeechBubble } from '../ui/SpeechBubble.js';
 import { Prompt } from '../ui/Prompt.js';
 
@@ -168,6 +169,8 @@ export class RoomScene extends Phaser.Scene {
       getObject: (id) => scene.objectsById[id],
       openSign: (signId, opts) => scene.openSign(signId, opts),
       openText: (title, text) => DialogBox.open(scene, { title, sections: [text] }),
+      /** Whole text in one big window that scrolls if needed; Esc closes. */
+      openScrollText: (title, text) => ScrollPanel.open(scene, { title, text }),
       say: (text, opts = {}) => SpeechBubble.open(scene, scene.player, { sections: Array.isArray(text) ? text : [text], ...opts }),
       emit: (event, data) => scene.emitter.emit(event, data),
       on: (event, fn) => {

@@ -7,7 +7,13 @@ meta:
   exitPrompt: "Are you sure? We have only seen {seen}/{total} total exhibits!"
   exitThanks: "Thanks for visiting!"
   curatorNote: |
-    [Curator's note coming soon.]
+    For my portfolio, I created a gallery in the form of a platformer game. Each room represents part of the course, and includes an “exhibit” that describes what the room is about. There are various signs scattered across the room that include quotes from course readings that relate to the room’s theme. I created the game with the help of Claude Code. I used the method I described to have worked best in my Critical Making Project: human direction + AI. I’ll be honest, I didn’t have as much time to spend on it as I did for the Critical Making Project, so AI made more decisions than it did for The Forgotten Island Remade. In the Critical Making Project, I broke things down into the smallest details, dictating exactly what would be made. This time, AI had a level of agency. For example, I said “make signs that include [X]” without detailing exactly what the signs would look like.
+
+    The reason I chose to organize it this way is because throughout the course, I’ve focused on coding due to my CS background, AI because of my interest in it and increased use of it in the past year, and storytelling as well as game making because I enjoy both. My Critical Essay and Critical Making Project were both involved with these themes, so I decided to have my Final Portfolio reflect them as well.
+
+    I hope that someone encountering the portfolio gets a good context as to what my personal experience of the ENGL290 course was like. I included many text segments detailing my personal thoughts and experiences, which are reinforced by the signs around each room, as well as things in the game like the computer that sends the player to my Critical Making Project, or the globe that represents the Critical Making Marathon, etc.
+
+    Overall, this game is basically a summarized representation of how I experienced the course based on my personal background and interests. I hope you enjoy!
 rooms:
   - id: entrance
     number: 0
