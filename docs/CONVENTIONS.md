@@ -185,4 +185,4 @@ These are additions and details beyond the spec above. They are part of the froz
 Drop `public/media/<art>.png` (the exhibit's `art` value, usually the room id) and it shows in that room's frame. No code change needed.
 
 ### Stub rooms
-Rooms 1–8 are stubs (flat floor, one exhibit `<id>-exhibit`, one sign `<id>-sample`). Room 1's stub also has a wall-jump shaft, a one-way platform and an ice strip for testing. The `<id>-sample` sign ids only exist in `sample-gallery.yaml`; with the real `gallery.yaml` they show "Missing sign" until the room tickets replace the stubs.
+Rooms 1–8 are stubs (flat floor, one exhibit `<id>-exhibit`, one sign `<id>-sample`). Room 1's stub also had a wall-jump shaft (wall jumping has since been removed), a one-way platform and an ice strip for testing. The `<id>-sample` sign ids only exist in `sample-gallery.yaml`; with the real `gallery.yaml` they show "Missing sign" until the room tickets replace the stubs.

@@ -1,14 +1,13 @@
 // Player physics and controller. Shared and frozen after T0.
 //
-// Walk, jump, half-height double jump, wall slide, wall jump (uses up the double
-// jump; another wall jump is allowed off a wall again), coyote time and jump
-// buffer, ice friction. The drawing is StickFigure (T6).
+// Walk, jump, half-height double jump, coyote time and jump buffer, ice friction,
+// flipped gravity. (No wall slide or wall jump: removed as unused.) The drawing is StickFigure (T6).
 //
 // Useful for other tickets:
 //   player.x, player.y (body center), player.bottom, player.headY
 //   player.body (Arcade body), player.sprite (the physics game object)
 //   player.freeze() / player.unfreeze() / player.frozen
-//   player.state  ('idle' | 'walk' | 'jump' | 'fall' | 'wallslide')
+//   player.state  ('idle' | 'walk' | 'jump' | 'fall')
 //   player.facing (1 right, -1 left)
 //   player.restoreDoubleJump()      (bounce pads)
 //   player.setOnIce()               (call every frame the player stands on ice)
@@ -47,9 +46,6 @@ export class Player {
     this.canDoubleJump = true;
     this.lastGroundedAt = -Infinity;
     this.lastJumpPressAt = -Infinity;
-    this.lastWallAt = -Infinity;
-    this.wallDir = 0;
-    this.lockXUntil = 0;
     this.onIce = false;
     this._iceAt = -Infinity;
     this.externalForceY = 0;
@@ -130,19 +126,6 @@ export class Player {
       if (input.isDown('left')) dir -= 1;
       if (input.isDown('right')) dir += 1;
     }
-    if (time < this.lockXUntil) dir = 0;
-
-    // Wall contact: in the air, pressing into a wall.
-    const touchL = body.blocked.left || body.touching.left;
-    const touchR = body.blocked.right || body.touching.right;
-    const holdingL = !locked && input.isDown('left');
-    const holdingR = !locked && input.isDown('right');
-    let wallSliding = false;
-    if (!grounded && ((touchL && holdingL) || (touchR && holdingR))) {
-      this.wallDir = touchL && holdingL ? -1 : 1;
-      this.lastWallAt = time;
-      if (body.velocity.y * g > 0) wallSliding = true;
-    }
 
     // Horizontal velocity with acceleration.
     const slippery = (grounded && this.onIce) || (!grounded && this.iceMomentum);
@@ -159,7 +142,7 @@ export class Player {
     } else {
       accel = dir !== 0 ? PHYS.airAccel : PHYS.airDecel;
     }
-    if (time >= this.lockXUntil) {
+    {
       const vx = body.velocity.x;
       const diff = target - vx;
       const step = accel * dt;
@@ -176,26 +159,11 @@ export class Player {
         body.setVelocityY(-g * PHYS.jumpVelocity);
         this.lastGroundedAt = -Infinity;
         this.lastJumpPressAt = -Infinity;
-      } else if (time - this.lastWallAt <= PHYS.coyoteMs) {
-        // Wall jump: up and away from the wall. Uses up the double jump.
-        body.setVelocityY(-g * PHYS.jumpVelocity * PHYS.wallJumpYFactor);
-        body.setVelocityX(-this.wallDir * PHYS.wallJumpX);
-        this.iceMomentum = false;
-        this.facing = -this.wallDir;
-        this.lockXUntil = time + PHYS.wallJumpLockMs;
-        this.canDoubleJump = false;
-        this.lastWallAt = -Infinity;
-        this.lastJumpPressAt = -Infinity;
       } else if (this.canDoubleJump && input.pressed('jump')) {
         body.setVelocityY(-g * PHYS.jumpVelocity * PHYS.doubleJumpFactor);
         this.canDoubleJump = false;
         this.lastJumpPressAt = -Infinity;
       }
-    }
-
-    // Wall slide: slow fall.
-    if (wallSliding && body.velocity.y * g > PHYS.wallSlideMaxFall) {
-      body.setVelocityY(g * PHYS.wallSlideMaxFall);
     }
 
     // External vertical forces (fans).
@@ -206,7 +174,6 @@ export class Player {
 
     // Animation state
     if (grounded) this.state = Math.abs(body.velocity.x) > 10 && dir !== 0 ? 'walk' : 'idle';
-    else if (wallSliding) this.state = 'wallslide';
     else this.state = body.velocity.y * g < 0 ? 'jump' : 'fall';
 
     this.syncFigure();
@@ -216,8 +183,7 @@ export class Player {
     // Flipped gravity: draw the figure upside down with its feet on the body's top.
     this.figure.setPosition(Math.round(this.sprite.x), Math.round(this.feetY));
     this.figure.container.scaleY = this.gravityDir;
-    // While wall sliding, face the wall so T6 can draw a hand on it.
-    this.figure.setFacing(this.state === 'wallslide' ? this.wallDir : this.facing);
+    this.figure.setFacing(this.facing);
     this.figure.play(this.state);
   }
 

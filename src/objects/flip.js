@@ -54,7 +54,8 @@ export default {
     const next = s.mode === 'up' ? -1 : s.mode === 'down' ? 1 : -player.gravityDir;
     if (next !== s.lastDir) { s.lastDir = next; s.draw(next); }
 
-    const touching = b.right > s.cx - R && b.left < s.cx + R && b.bottom > s.cy - R && b.top < s.cy + R;
+    const reach = R + 4; // a little generous, so a jump that grazes the orb counts
+    const touching = b.right > s.cx - reach && b.left < s.cx + reach && b.bottom > s.cy - reach && b.top < s.cy + reach;
     if (!touching) { s.armed = true; return; }
     if (!s.armed || player.frozen || player.modalLock) return;
     s.armed = false;

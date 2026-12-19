@@ -27,8 +27,6 @@ Needs Node 20 or newer (Netlify uses Node 22, set in `netlify.toml`).
 | Interact (read a sign, use a door) | Enter or Space, or click |
 | Close a text box | Esc |
 
-Wall slide: hold toward a wall while falling. Wall jump: jump while sliding.
-
 ### Debug keys (only in `npm run dev`)
 
 - `0`–`8`: jump to that room
