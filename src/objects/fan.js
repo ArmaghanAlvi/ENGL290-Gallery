@@ -6,7 +6,9 @@
 //
 // The base sits on the floor of row y + 1. It is not solid: walking into the fan
 // (or falling into the column) catches the player. Inside the gust column the player is pushed up, rises to the top of the gust
-// and hovers there (no shooting past). Walk or jump sideways to leave it.
+// and hovers there (no shooting past). While rising, the gust holds the player inside the
+// column (so walking straight through still lifts you); at the top, walk or jump sideways
+// to leave it. Holding Down (S / Arrow Down) lets go of the gust at any height.
 // `height` is measured in tiles from the floor the fan stands on.
 // The double jump is restored while in the gust, so the player can hop off the top.
 import { HEX } from '../theme.js';
@@ -21,6 +23,9 @@ const SINK_SPEED = 70; // max downward speed just above the gust top
 const SPRING = 4; // desired vy per px of distance from the gust top
 const GAIN = 9; // how fast velocity is steered toward the desired one
 const MAX_STEER = 2600; // px/s^2
+const HOLD_PULL = 6; // vx per px of distance from the column center while rising
+const HOLD_MAX = 120; // max sideways speed while held in the column
+const FREE_ZONE = 20; // within this many px of the gust top the player is free to move sideways
 
 export default {
   type: 'fan',
@@ -66,6 +71,17 @@ export default {
     // 6 px above the top line so the feet settle level with it (one-frame force lag).
     const inY = player.bottom <= s.gustBottom + 2 && player.bottom >= s.topY - 24;
     if (!inX || !inY) return;
+    if (player.input.isDown('down')) return; // let go of the gust
+
+    // Rising: keep the player in the column, drifting toward its center, so a player
+    // who walks straight through is still carried up. Near the top they move freely.
+    if (player.bottom > s.topY + FREE_ZONE && !player.frozen && !player.modalLock) {
+      const cx = (s.left + s.right) / 2;
+      const vx = Math.max(-HOLD_MAX, Math.min(HOLD_MAX, (cx - player.x) * HOLD_PULL));
+      body.setVelocityX(vx);
+      // Start rising at once instead of easing off the floor.
+      if (body.velocity.y > -RISE_SPEED * 0.6) body.setVelocityY(Math.min(body.velocity.y, -RISE_SPEED * 0.6));
+    }
 
     const desired = Math.max(-RISE_SPEED, Math.min(SINK_SPEED, (s.topY - 6 - player.bottom) * SPRING));
     const steer = Math.max(-MAX_STEER, Math.min(MAX_STEER, (desired - body.velocity.y) * GAIN));

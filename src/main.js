@@ -27,4 +27,7 @@ const game = new Phaser.Game({
   scene: [BootScene, RoomScene],
 });
 
+// Dev only: lets automated playtests reach the running game.
+if (import.meta.env.DEV) window.__game = game;
+
 export default game;

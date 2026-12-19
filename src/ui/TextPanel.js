@@ -40,14 +40,15 @@ export function paginate(scene, sections, style, width, maxHeight) {
  * `this.pageText` and `this.choiceTexts`, and call `this.start()`.
  *
  * opts: { sections: string[], choices?: [{label, value}], hint?: string,
- *         lastHint?: string, anyKey?: boolean (any key advances) }
+ *         lastHint?: string, anyKey?: boolean (any key advances),
+ *         defaultChoice?: number (index selected when the choices appear) }
  */
 export class TextPanel {
   constructor(scene, opts) {
     this.scene = scene;
     this.opts = opts;
     this.choices = opts.choices && opts.choices.length ? opts.choices : null;
-    this.choiceIndex = 0;
+    this.choiceIndex = this.choices ? Math.min(Math.max(0, opts.defaultChoice | 0), this.choices.length - 1) : 0;
     this.page = 0;
     this.pages = [''];
     this.closed = false;
