@@ -41,8 +41,6 @@ export default {
     { type: 'flip', x: 21, y: 4 },
     { type: 'flip', x: 23, y: 1 },
     { type: 'flip', x: 9, y: 1 },
-    // A data stream (conveyor) on the right platform carries you toward the orb.
-    { type: 'conveyor', x: 22, y: 7, w: 5, speed: -1.5 },
     // Required quote on the floor right beside the fan and its hidden worker.
     { type: 'sign', x: 25, y: 16, signId: 'ai-r9' },
     // Optional quote at the far end of the right platform (fan landing spot).

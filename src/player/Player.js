@@ -20,6 +20,8 @@ import Phaser from 'phaser';
 import { PHYS, PLAYER } from '../config.js';
 import { StickFigure } from './StickFigure.js';
 
+const ICE_GRACE_MS = 60;
+
 export class Player {
   /**
    * @param {Phaser.Scene} scene
@@ -49,7 +51,7 @@ export class Player {
     this.wallDir = 0;
     this.lockXUntil = 0;
     this.onIce = false;
-    this._iceFlag = false;
+    this._iceAt = -Infinity;
     this.externalForceY = 0;
     this.gravityDir = 1;
     this.iceMomentum = false; // left the ground from ice: keep sliding through the air
@@ -91,7 +93,10 @@ export class Player {
   }
 
   restoreDoubleJump() { this.canDoubleJump = true; }
-  setOnIce() { this._iceFlag = true; }
+  // Physics runs at a fixed 60 steps/s, so on a faster screen some frames have no physics
+  // step (and no ice collision callback). Remember the last time ice was touched instead of
+  // a one-frame flag, or ice only "works" on every other frame and never slides.
+  setOnIce() { this._iceAt = this.scene.time.now; }
 
   setVisible(v) {
     this.figure.setVisible(v);
@@ -109,8 +114,7 @@ export class Player {
     const body = this.body;
     const input = this.input;
     const grounded = this.onGround;
-    this.onIce = this._iceFlag && grounded && this.gravityDir === 1;
-    this._iceFlag = false;
+    this.onIce = this.scene.time.now - this._iceAt <= ICE_GRACE_MS && grounded && this.gravityDir === 1;
     if (grounded) this.iceMomentum = this.onIce;
     const g = this.gravityDir; // +1 normal, -1 flipped
 

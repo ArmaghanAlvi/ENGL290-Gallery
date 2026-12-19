@@ -166,7 +166,8 @@ These are additions and details beyond the spec above. They are part of the froz
 - `mover` moving platform: `{ type: 'mover', x, y, w, to: { x, y }, period?, pause?, phase?, oneWay?, id?, startsOn? }` (x, y = top-left tile; carries the rider).
 - `block` switch block: `{ type: 'block', x, y, w, h, id, color?, startsOn?, oneWay? }` (listens for `switch:<id>` like doors).
 - `pickup` collectible: `{ type: 'pickup', x, y, group, look?: 'page' | 'star' | 'gear' | 'spark' }`; collecting the whole group emits `switch:<group>` { on: true }.
-- `conveyor` belt: `{ type: 'conveyor', x, y, w, speed (tiles/s, negative = left), id? }`.
+- `crumble` dropping shelf: `{ type: 'crumble', x, y, w, delay? }` (shakes, drops, comes back after ~2.6 s).
+- `portal`: `{ type: 'portal', x, y, id, to, color?, switchId?, startsOn? }` (1x2 tiles; `to` = partner portal's id).
 
 ### Signs and exhibits
 - `sign` objects return a container with `setSignId(id)`, `getSignId()`, `setAlt(bool)`, `isAlt()`. With `setAlt(true)` a note sign shows its `altText`.
