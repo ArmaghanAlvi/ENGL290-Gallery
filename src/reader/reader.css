@@ -1,0 +1,130 @@
+/* Read-all-text page. Same palette and font as the game (src/theme.js). */
+@font-face {
+  font-family: 'Patrick Hand';
+  src: url('/fonts/PatrickHand.woff2') format('woff2');
+  font-display: swap;
+}
+
+:root {
+  --bg: #C9A45C;
+  --ground: #4A2F1B;
+  --platform: #7A5230;
+  --cream: #F3E9D2;
+  --text: #2B1B0E;
+  --accent: #E07B2A;
+  --link: #8A3A0E; /* darker accent so links pass contrast on cream */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: 'Patrick Hand', 'Comic Sans MS', system-ui, sans-serif;
+  font-size: 1.25rem;
+  line-height: 1.55;
+}
+
+a { color: var(--link); text-underline-offset: 0.15em; }
+a:hover { color: var(--text); }
+a:focus-visible, main:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+main:focus:not(:focus-visible) { outline: none; }
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -3rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--cream);
+  border: 2px solid var(--ground);
+  z-index: 10;
+}
+.skip-link:focus { top: 0.5rem; }
+
+.site-header, .site-footer {
+  background: var(--ground);
+  color: var(--cream);
+  padding: 0.5rem 1rem;
+  text-align: center;
+}
+.site-header a, .site-footer a { color: var(--cream); font-size: 1.2rem; }
+.site-header a:hover, .site-footer a:hover { color: #fff; }
+
+main {
+  max-width: 46rem;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.paper {
+  background: var(--cream);
+  border: 3px solid var(--ground);
+  border-radius: 10px;
+  padding: 1rem 1.5rem;
+  margin: 0 0 1.5rem;
+  box-shadow: 4px 4px 0 var(--platform);
+}
+
+h1, h2, h3, h4 { line-height: 1.2; margin: 1rem 0 0.5rem; }
+h1 { font-size: 2.6rem; margin-top: 0; text-align: center; }
+h2 { font-size: 2rem; border-bottom: 3px solid var(--accent); padding-bottom: 0.2rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
+
+.welcome { font-size: 1.3rem; }
+
+.toc ol { padding-left: 1.5rem; margin: 0.25rem 0; }
+.toc li { margin: 0.2rem 0; }
+
+.room-number { color: var(--platform); }
+
+.main-points {
+  border-left: 5px solid var(--accent);
+  padding: 0.25rem 0 0.25rem 0.75rem;
+  margin: 0.75rem 0 1rem;
+}
+
+.signs { list-style: none; padding: 0; margin: 0; }
+
+.sign {
+  border-top: 2px dashed var(--platform);
+  padding-top: 0.75rem;
+  margin-top: 1rem;
+}
+
+blockquote {
+  margin: 0.5rem 0;
+  padding: 0.5rem 1rem;
+  background: rgba(201, 164, 92, 0.25);
+  border-left: 5px solid var(--platform);
+  border-radius: 0 6px 6px 0;
+}
+blockquote p { margin: 0 0 0.4rem; font-size: 1.3rem; }
+blockquote footer { font-size: 1.05rem; }
+cite { font-style: normal; }
+
+.connection { margin: 0.5rem 0 0; }
+.label { font-weight: bold; }
+
+.status { text-align: center; }
+.error { background: var(--cream); border: 3px solid #C0392B; padding: 1rem; }
+
+.back-to-top { font-size: 1rem; text-align: right; margin: 0.75rem 0 0; }
+
+@media (max-width: 30rem) {
+  body { font-size: 1.15rem; }
+  h1 { font-size: 2rem; }
+  h2 { font-size: 1.6rem; }
+  .paper { padding: 0.75rem 1rem; }
+}
+
+@media print {
+  html, body { background: #fff; }
+  .site-header, .site-footer, .skip-link, .back-to-top { display: none; }
+  .paper { box-shadow: none; border-color: #999; }
+}
