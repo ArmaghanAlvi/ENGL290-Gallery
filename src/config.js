@@ -25,10 +25,6 @@ export const PHYS = {
   jumpVelocity: 560, // about 3.5 tiles high
   doubleJumpFactor: 0.707, // half the height of the first jump
   maxFall: 650,
-  wallSlideMaxFall: 80,
-  wallJumpX: 260,
-  wallJumpYFactor: 0.92,
-  wallJumpLockMs: 160,
   coyoteMs: 100,
   bufferMs: 100,
 };

@@ -3,7 +3,7 @@
 //   play(state), wave() -> Promise, enterDoor() -> Promise, setVisible(v),
 //   setAlpha(a), destroy().
 //
-// States: 'idle' | 'walk' | 'jump' | 'fall' | 'wallslide'.
+// States: 'idle' | 'walk' | 'jump' | 'fall'.
 // Size: 30 px tall, feet at the container's origin (0, 0), facing +x when facing = 1.
 //
 // The figure is a tiny skeleton: each state is a pose (joint angles) that may
@@ -76,16 +76,6 @@ const POSES = {
       shF: 1.85 + f * 0.25, elF: 0.4, shB: -1.85 + f * 0.25, elB: -0.4,
     };
   },
-  // Facing points at the wall (Player sets facing = wallDir), so the front hand
-  // reaches forward to the wall at about x = +6.
-  wallslide(t) {
-    const j = Math.sin(t * 22) * 0.05;
-    return {
-      lean: -0.22, bob: 0,
-      hipF: 1.0, kneeF: 1.45, hipB: -0.05, kneeB: 0.25,
-      shF: 2.25 + j, elF: -0.85, shB: 1.1, elB: 0.6,
-    };
-  },
 };
 
 const KEYS = ['lean', 'bob', 'hipF', 'kneeF', 'hipB', 'kneeB', 'shF', 'elF', 'shB', 'elB'];
@@ -141,7 +131,7 @@ export class StickFigure {
     this.blendT = 0;
     this.state = state;
     this.stateT = 0;
-    if ((prev === 'fall' || prev === 'wallslide') && (state === 'idle' || state === 'walk')) this.landT = 0;
+    if (prev === 'fall' && (state === 'idle' || state === 'walk')) this.landT = 0;
     return this;
   }
 
